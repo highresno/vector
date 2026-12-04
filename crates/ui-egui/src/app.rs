@@ -204,6 +204,8 @@ impl VectorcraftApp {
             ui_ctx: None,
             #[cfg(not(target_arch = "wasm32"))]
             updates_rt: Default::default(),
+            #[cfg(not(target_arch = "wasm32"))]
+            hr_rt: Default::default(),
             frame_rate: Default::default(),
             hover_doc: None,
             clipboard_out: None,
@@ -487,6 +489,8 @@ impl VectorcraftApp {
         self.settle_screen_ppi_if_changed();
         self.refresh_replace_font_warning(false);
         updates_ui::tick(self, ctx);
+        #[cfg(not(target_arch = "wasm32"))]
+        crate::hr_update::tick(self, ctx); // fork
         // Read the system clipboard only when that alone decides whether Paste is enabled. A
         // background thread reads it where the host gives one (an unresponsive owner must never
         // stall the frame loop); otherwise, or once that thread is gone, it is read here, at most a

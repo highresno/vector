@@ -97,7 +97,7 @@ impl Trailing {
 fn leading(ui: &mut Ui, app: &mut VectorcraftApp) {
     if !matches!(WindowHost::of(ui.ctx()).frame(), Frame::Native) {
         let image = || (*brand::image()).clone();
-        Picture::new(tl!("VectorCraft"), brand::BRAND_KEY, &image).show(ui);
+        Picture::new(crate::os_window::name() /* fork: app name */, brand::BRAND_KEY, &image).show(ui);
     }
     let mut home = menus::home_showing(app);
     let before = home;
@@ -127,6 +127,9 @@ fn trailing(ui: &mut Ui, app: &mut VectorcraftApp) {
                 None => t.show(app, ui),
             }
         }
+        // fork: the round update button, last in the bar (FORK.md).
+        #[cfg(not(target_arch = "wasm32"))]
+        crate::hr_update::button(app, ui);
     });
 }
 
@@ -141,7 +144,7 @@ pub fn app_bar(ui: &mut Ui, _cx: &mut BodyCx<'_>, app: &mut VectorcraftApp) {
     let start = |ui: &mut Ui, _: &mut BodyCx<'_>| leading(ui, &mut app.borrow_mut());
     let end = |ui: &mut Ui, _: &mut BodyCx<'_>| trailing(ui, &mut app.borrow_mut());
     // A nightly's window and Dock entry carry its own name, so they never read as the stable app's.
-    let title = if crate::os_window::stable_services_allowed() { tl!("VectorCraft") } else { crate::os_window::name() };
+    let title = crate::os_window::name(); // fork: app name (was "VectorCraft" on stable)
     let out = if titled {
         TitleBar::new().surface(SurfaceKind::Background).show_titled(ui, Title::new(title), start, end)
     } else {

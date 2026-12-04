@@ -8831,6 +8831,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "vectorcraft-hr"
+version = "0.25.2"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "vectorcraft-js"
 version = "0.25.2"
 dependencies = [

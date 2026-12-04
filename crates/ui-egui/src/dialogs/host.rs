@@ -155,6 +155,9 @@ macro_rules! pumps {
 /// Runs once per frame after the shell pass: every dialog module's pump, then the held dialogs.
 pub(crate) fn pump(app: &mut VectorcraftApp, ctx: &egui::Context) {
     sync(app);
+    // fork: the update popover, toasts and restart overlay (FORK.md).
+    #[cfg(not(target_arch = "wasm32"))]
+    crate::hr_update::show(app, ctx);
     pumps!(app, ctx;
         crate::file_asks::pump,
         crate::io::save::pump,

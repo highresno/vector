@@ -16,6 +16,7 @@ use craft::update::updater::{Action, Status, Updater};
 /// and logs in the stable app's folders (`%LOCALAPPDATA%\VectorCraft` on Windows), which the
 /// profile fence refuses.
 #[cfg(not(target_arch = "wasm32"))]
+#[allow(dead_code)] // fork: the original updater is off (FORK.md); kept for upstream syncs.
 const fn app_updates_allowed_for(identity: crate::os_window::LaunchIdentity) -> bool {
     crate::os_window::stable_services_for(identity)
 }
@@ -34,6 +35,7 @@ pub(crate) struct Runtime {
 impl Runtime {
     /// The runtime `identity` uses: a nightly keeps no updater at all, so no check, download,
     /// install or record can start from it.
+    #[allow(dead_code)] // fork: the original updater is off (FORK.md); kept for upstream syncs.
     fn for_identity(identity: crate::os_window::LaunchIdentity) -> Self {
         let updater = app_updates_allowed_for(identity).then(|| Updater::new(&crate::UPDATE_APP, env!("CARGO_PKG_VERSION")));
         Self { updater, startup_check: false, was_modal: false }
@@ -43,7 +45,9 @@ impl Runtime {
 #[cfg(not(target_arch = "wasm32"))]
 impl Default for Runtime {
     fn default() -> Self {
-        Self::for_identity(crate::os_window::identity())
+        // fork: the original updater is off for good (it would offer storytold's releases and
+        // replace Magnus's build); updates come from `hr_update` (FORK.md).
+        Self { updater: None, startup_check: false, was_modal: false }
     }
 }
 
@@ -71,6 +75,11 @@ fn check_dialog() -> UpdateCheckDialog {
 }
 
 pub(crate) fn check(app: &mut VectorcraftApp) -> Result<Value, String> {
+    // fork: Help › Check for Updates opens our update popover (FORK.md).
+    #[cfg(not(target_arch = "wasm32"))]
+    if crate::hr_update::open_and_check(app) {
+        return Ok(serde_json::json!({"status": "checking"}));
+    }
     // PLAN: assumed `VectorcraftApp::dialogs() -> Option<handle>` whose `with(|host: &mut DialogHost| ..)` runs on the host (wg.S1).
     let dialogs = app.dialogs().ok_or("no window")?;
     #[cfg(not(target_arch = "wasm32"))]

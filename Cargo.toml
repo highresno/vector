@@ -192,6 +192,14 @@ debug = "line-tables-only"
 lto = "thin"
 codegen-units = 1
 
+# fork: the builds Magnus's update button makes on his PC (FORK.md): release speed without LTO,
+# incremental, so a small change rebuilds in tens of seconds.
+[profile.hr]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+
 [patch.crates-io]
 hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "052344f6f86bbcbf44d97259a5720bf7049b2637" }
 hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "052344f6f86bbcbf44d97259a5720bf7049b2637" }

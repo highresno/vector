@@ -70,6 +70,26 @@ the same commit. Format:
 - Files: as listed. Upstream has a `CLAUDE.md` that only says `@AGENTS.md`.
 - On sync: keep ours (it includes both FORK.md and AGENTS.md). Never edit upstream's `AGENTS.md`.
 
+### Own update system (since 2026-12-04)
+- What: the round update button at the right end of the title bar with the Updates popover;
+  Stable (`main`) and Experimental (`experimental`) channels; Experimental checks every 15 s;
+  updates build only what changed on Magnus's PC and restart; a build that crashes on launch is
+  rolled back; each channel has its own settings folder; a folded "Update history" in the popover
+  lists every installed update with its commit messages. Same system as in his Photo app.
+- Why: Magnus iterates fast with AI and wants to see changes within seconds, never wait for
+  GitHub builds, and never be "updated" back to the original. **Upstream's own updater must stay
+  switched off**: it would offer storytold's releases and replace his version.
+- Files: `crates/ui-egui/src/hr_update/` (`engine.rs` without UI, `mod.rs` the button, popover,
+  toasts; its colours come from egui's visuals), `apps/vectorcraft-hr/`, `[profile.hr]` in
+  `Cargo.toml`, `scripts/fork/setup.ps1`, and the `// fork:` lines in `crates/ui-egui/src/lib.rs`
+  (module, `hr_rt`), `app.rs` (`hr_rt`, `hr_update::tick` beside `updates_ui::tick`), `chrome.rs`
+  (`hr_update::button` at the end of `trailing`), `dialogs/host.rs` (`hr_update::show` in `pump`),
+  `updates_ui.rs` (`Runtime::default` has no updater; `check` opens our popover).
+- On sync: keep upstream's updater off, whatever it becomes, and keep ours plugged into the
+  title bar and the frame loop. If upstream rebuilds the title bar or adds a theme toggle there,
+  put the button at the end of the bar (beside a theme toggle, if one appears). Test:
+  `cargo test -p vectorcraft-ui-egui --lib hr_update`.
+
 ## Log
 
 Newest first.
