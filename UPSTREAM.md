@@ -90,6 +90,20 @@ the same commit. Format:
   put the button at the end of the bar (beside a theme toggle, if one appears). Test:
   `cargo test -p vectorcraft-ui-egui --lib hr_update`.
 
+### App name "Vector" (since 2026-12-04)
+- What: the app calls itself "Vector" where Magnus sees it: window and taskbar title, the title
+  bar mark's name, the About window, the exe's Windows name (ProductName, FileDescription), and the
+  Start menu and desktop shortcut "Vector". Menu items and messages that mention VectorCraft in
+  passing (Help › About VectorCraft) are unchanged, so their translations keep working.
+- Why: Magnus wants a short name, like "Photo" for his PhotoCraft.
+- Files: `APP_NAME` in `crates/ui-egui/src/os_window.rs`, `// fork: app name` lines in
+  `crates/ui-egui/src/chrome.rs` and `apps/vectorcraft/build.rs`, title tests in
+  `crates/ui-egui/src/chrome/tests.rs`; shortcut name in `scripts/fork/setup.ps1`. Crate, binary
+  and folder names, app ids and `%APPDATA%\VectorCraft` stay "vectorcraft" so syncs and settings
+  keep working.
+- On sync: keep `os_window::APP_NAME = "Vector"`. If upstream adds a new spot that shows the app
+  name prominently (a window title, splash, About), use `os_window::name()` there too.
+
 ## Log
 
 Newest first.
