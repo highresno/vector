@@ -108,6 +108,16 @@ impl Scheme {
     }
 }
 
+/// fork: Magnus's build is dark only, in the Modern scheme: Light and Medium Light read as Medium
+/// Dark, Classic reads as Modern, and Preferences offers only Dark and Medium Dark (UPSTREAM.md ›
+/// Dark interface only). `false` brings upstream's choices back.
+pub const DARK_ONLY: bool = true;
+
+/// fork: whether Preferences offers the brightness level `id`.
+pub fn offered(id: &str) -> bool {
+    !DARK_ONLY || Brightness::parse(id).is_some_and(|b| matches!(b, Brightness::Dark | Brightness::MediumDark))
+}
+
 /// A built-in theme's id; the ids are constants, so the fallback never shows.
 fn theme_id(id: &str) -> ThemeId {
     ThemeId::parse(id).unwrap_or_else(|_| ThemeId::suite_default())
@@ -117,9 +127,16 @@ fn theme_id(id: &str) -> ThemeId {
 /// brightness levels decide light or dark, never the system) and the accent seed. Classic keeps its
 /// own blue and Modern's coral is in its theme files, so both return no seed there.
 pub fn root_theme(prefs: &Prefs) -> (ThemeId, ModeChoice, Option<Rgba>) {
-    let brightness = Brightness::parse(&prefs.ui_brightness).unwrap_or_default();
+    let mut brightness = Brightness::parse(&prefs.ui_brightness).unwrap_or_default();
     let accent = Accent::parse(&prefs.ui_accent).unwrap_or_default();
-    let scheme = Scheme::parse(&prefs.ui_color_scheme).unwrap_or_default();
+    let mut scheme = Scheme::parse(&prefs.ui_color_scheme).unwrap_or_default();
+    // fork: dark only, Modern only (see `DARK_ONLY`).
+    if DARK_ONLY {
+        if matches!(brightness, Brightness::MediumLight | Brightness::Light) {
+            brightness = Brightness::MediumDark;
+        }
+        scheme = Scheme::Modern;
+    }
     let dark = matches!(brightness, Brightness::Dark | Brightness::MediumDark);
     let mode = if dark { ModeChoice::Dark } else { ModeChoice::Light };
     match scheme {

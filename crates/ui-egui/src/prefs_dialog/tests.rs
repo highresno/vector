@@ -200,6 +200,7 @@ fn canvas_color_choices_paint_the_pasteboard() {
 /// #4837: the saved Color Scheme, Accent and Canvas Color are the ones the first frame shows, not
 /// the defaults the first UI pass installs.
 #[test]
+#[ignore = "fork: dark only, Modern only; no Classic scheme to show (UPSTREAM.md › Dark interface only)"]
 fn saved_scheme_accent_and_canvas_color_show_from_the_first_frame() {
     let mut app = app();
     for (key, value) in [("uiColorScheme", "classic"), ("uiAccent", "pink"), ("canvasColor", "white")] {
@@ -243,12 +244,12 @@ fn dialog_ok_applies_prefs_and_ui_fields() {
     open(&mut a, Some("general"));
     assert_eq!(page(&a), Some("General"));
     set_field(&mut a, "keyboardIncrement", json!(4)).unwrap();
-    set_field(&mut a, "uiBrightness", json!("light")).unwrap();
+    set_field(&mut a, "uiBrightness", json!("dark")).unwrap(); // fork: only dark levels are offered
     set_field(&mut a, "__smartGuides", json!(false)).unwrap();
     confirm(&mut a).unwrap();
     assert!(!is_open(&a));
     assert_eq!(a.session.prefs.keyboard_increment, 4.0);
-    assert_eq!(a.session.prefs.ui_brightness, "light");
+    assert_eq!(a.session.prefs.ui_brightness, "dark");
     assert!(!a.ui.view.smart_guides);
     assert_eq!(a.ui.engine_prefs["keyboardIncrement"], json!(4.0));
 }

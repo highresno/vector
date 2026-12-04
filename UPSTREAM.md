@@ -144,6 +144,21 @@ the same commit. Format:
   upstream adds keeps its Lucide look until it gets a line in the script's `RENAME` map or has a
   Tabler twin of the same name.
 
+### Dark interface only (since 2026-12-04)
+- What: the interface is always dark, in the Modern scheme. Preferences › User Interface offers
+  only Dark and Medium Dark (Medium Dark is the default); the Color Scheme row (Modern/Classic) is
+  hidden. A saved Light or Medium Light reads as Medium Dark, a saved Classic as Modern. The accent
+  colour picker stays. Photo's 1 to 10 UI Brightness slider is not ported: VectorCraft's colours
+  come from craft-libs theme files, so its two dark levels are the brightness choice here.
+- Why: Magnus uses only a dark interface and sees light modes and other themes as clutter, as in
+  Photo (UPSTREAM.md there › One dark theme).
+- Files: `DARK_ONLY`, `offered` and the guard in `root_theme` in `crates/ui-egui/src/theme.rs`;
+  `// fork:` lines in `prefs_dialog/model.rs` (`visible`, the `PrefKind::Choice` arm); tests in
+  `prefs_dialog/tests.rs` (one set to "dark", the Classic-scheme test ignored). The engine's
+  preference values are unchanged, so syncs merge cleanly.
+- On sync: keep `DARK_ONLY`. If upstream adds light themes, schemes or a theme toggle, hide them
+  behind `DARK_ONLY` too. `DARK_ONLY = false` brings upstream's choices back.
+
 ## Log
 
 Newest first.

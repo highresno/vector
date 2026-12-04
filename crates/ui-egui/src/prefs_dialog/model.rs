@@ -128,6 +128,8 @@ impl Live<'_> {
             "systemTitleBar" => cfg!(all(not(target_arch = "wasm32"), not(target_os = "macos"))),
             "appTitleBar" => APP_TITLE_BAR_SHOWN,
             "linuxDisplayServer" => cfg!(target_os = "linux"),
+            // fork: one look, Modern; no Classic scheme picker (UPSTREAM.md › Dark interface only).
+            "uiColorScheme" => !crate::theme::DARK_ONLY,
             "monitorProfileDisplay" | "lowLatencyDrawing" => !cfg!(target_arch = "wasm32"),
             // Only where the session keeps script grants: not without a settings folder, and not on the web.
             script_access::KEY => self.w.script_access.is_some(),
@@ -223,6 +225,8 @@ impl Live<'_> {
             }
             PrefKind::Int { min, max } => RowKind::int(self.w.draft.get::<i64>(key).unwrap_or(min), min..=max),
             PrefKind::Choice(opts) => {
+                // fork: only the dark brightness levels are offered (UPSTREAM.md › Dark interface only).
+                let opts: Vec<_> = opts.iter().filter(|o| key != "uiBrightness" || crate::theme::offered(o.0)).collect();
                 let value = opts.iter().find(|o| o.0 == self.text_of(key)).map_or("", |o| o.0);
                 RowKind::choice(value, opts.iter().map(|o| Entry::new(o.0, tl!(o.1))).collect())
             }
