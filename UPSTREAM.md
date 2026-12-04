@@ -104,6 +104,17 @@ the same commit. Format:
 - On sync: keep `os_window::APP_NAME = "Vector"`. If upstream adds a new spot that shows the app
   name prominently (a window title, splash, About), use `os_window::name()` there too.
 
+### Vector app icon (since 2026-12-04)
+- What: our own app icon, an orange round mark with a Bezier curve, anchor and handles on a cream
+  tile, in every size (`.ico` for the exe, `.icns`, hicolor PNGs, the title-bar mark). It is the
+  Vector member of Magnus's icon family (Photo's Aperture is the first).
+- Why: Magnus's own branding; it must not be replaced by upstream's dragon.
+- Files: `assets/app-icon/` (all stable files, with a `fork:` note in its README and LICENSE), the
+  app icon rows in `ASSETS.md`. The `vectorcraft-nightly*` files are upstream's, unused. No code
+  changes.
+- On sync: keep our files in `assets/app-icon/` and our `ASSETS.md` rows. If upstream adds new
+  icon sizes or files, render them from our `vectorcraft.svg` (`packaging/icons.sh`).
+
 ## Log
 
 Newest first.
