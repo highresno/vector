@@ -2,14 +2,15 @@
 
 use craft::ui::primitives::{AppIcons, icon_names};
 
-use crate::icon_data::{DC_ARROW_FILL, ICONS};
+use crate::icon_data::DC_ARROW_FILL;
 
 /// The fills of the Selection and Direct Selection arrows: black and white whatever the theme, as users
 /// know them, under an outline in the theme's colour.
 const FILLS: &[(&str, &[u8], [u8; 4])] = &[("dc-selection", DC_ARROW_FILL, [0, 0, 0, 255]), ("dc-direct", DC_ARROW_FILL, [255, 255, 255, 255])];
 
 /// The app's icons, for `register_app_icons`.
-pub static APP_ICONS: AppIcons = AppIcons::new("vectorcraft", Some(1.6), ICONS).with_fills(FILLS);
+/// fork: Tabler glyphs in place of the Lucide ones, same names (UPSTREAM.md › Tabler icons).
+pub static APP_ICONS: AppIcons = AppIcons::new("vectorcraft", Some(1.6), crate::icon_tabler::ICONS).with_fills(FILLS);
 
 /// Map tool-catalogue icon names to the names of icons that resolve.
 pub fn tool_icon(name: &str) -> &'static str {

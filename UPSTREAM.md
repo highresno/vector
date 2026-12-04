@@ -127,6 +127,23 @@ the same commit. Format:
 - On sync: if upstream gives Ctrl+Space another meaning or changes the momentary view tools, check
   that a tap still searches and a hold still zooms; ask Magnus only if the meaning changed.
 
+### Tabler icons (since 2026-12-04)
+- What: the app's own icon set draws Tabler Icons (MIT) instead of upstream's Lucide icons where
+  Tabler has a match: 67 of 293 (align and distribute, path ops, undo/redo, rotate and flip,
+  eyedropper, bucket, brush, trash, type and more). VectorCraft's own Illustrator-style `dc-*`
+  glyphs (214) stay, and so do the pen family, `spline-pointer`, group/ungroup, combine and shapes,
+  as Photo keeps its pen family. Call sites keep upstream's names: `icon_tabler::ICONS` is the same
+  list as `icon_data::ICONS` with Tabler files swapped in. Icons from craft-libs' built-in catalog
+  (home, search, chevrons and other framework controls) can't be overridden from here and stay
+  Lucide.
+- Why: Tabler is Magnus's standard in his other apps (Photo uses it too).
+- Files: `crates/ui-egui/src/icon_tabler.rs` (generated), `assets/icons/tabler/` (SVGs and
+  licence), `scripts/fork/tabler_icons.py` (the name map; rerun to regenerate), `// fork:` lines in
+  `icons.rs` (`APP_ICONS`) and `lib.rs`, rows in `ASSETS.md`.
+- On sync: rerun the script (it reads `icon_data.rs`), so icons upstream adds are listed. An icon
+  upstream adds keeps its Lucide look until it gets a line in the script's `RENAME` map or has a
+  Tabler twin of the same name.
+
 ## Log
 
 Newest first.

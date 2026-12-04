@@ -49,6 +49,7 @@ pub mod graphics;
 pub mod hang_beacon;
 pub mod i18n;
 pub mod icon_data;
+mod icon_tabler; // fork: UPSTREAM.md › Tabler icons
 pub mod icons;
 pub mod io;
 pub mod keymap;

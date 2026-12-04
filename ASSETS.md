@@ -101,6 +101,74 @@ Generated-in-code art is original and has no file to list. This covers the defau
 | `assets/fonts/OFL-JetBrainsMono.txt` | (licence text) | upstream project | — |  |
 | `assets/fonts/OFL-SourceSans3.txt` | (licence text) | upstream project | — |  |
 | `assets/fonts/OFL-SourceSerif4.txt` | (licence text) | upstream project | — |  |
+| `assets/icons/tabler/LICENSE` | (licence text) | Tabler Icons | MIT |  |
+| `assets/icons/tabler/arrow-back-up.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/arrow-forward-up.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/arrow-left-right.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/arrows-diagonal.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/arrows-maximize.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/arrows-up-down.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/brush.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/bucket-droplet.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/chart-column.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/chevron-down.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/chevron-left.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/chevron-right.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/chevrons-left.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/chevrons-right.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/circle-off.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/clipboard-text.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/color-picker.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/color-swatch.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/dots.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/external-link.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/eye-off.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/file-plus.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/flip-horizontal.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/flip-vertical.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/folder-open.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/forms.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/frame.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/git-branch.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/grid-3x3.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/hexagon.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/history.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/home.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/layers-difference.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/layers-intersect.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/layers-subtract.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/layers-union.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/layout-align-bottom.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/layout-align-center.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/layout-align-left.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/layout-align-middle.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/layout-align-right.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/layout-align-top.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/layout-distribute-horizontal.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/layout-distribute-vertical.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/layout-grid.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/letter-t.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/library.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/lock-open.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/map.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/message-circle.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/printer.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/ripple.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/rotate-3d.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/rotate-clockwise.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/rotate.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/school.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/share-2.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/slice.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/spray.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/square-dashed.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/square-rounded.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/tornado.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/trash.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/unlink.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/wand.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/x.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
+| `assets/icons/tabler/zoom-in.svg` | Tabler Icons (Paweł Kuna) | https://tabler.io/icons (@tabler/icons v3.55.0) | MIT (`assets/icons/tabler/LICENSE`) | fork: replaces a Lucide icon of the same role |
 | `assets/icons/LICENSE-lucide.txt` | (licence text) | upstream project | — |  |
 | `assets/icons/align-center-horizontal.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
 | `assets/icons/align-center-vertical.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
