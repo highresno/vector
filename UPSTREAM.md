@@ -1,0 +1,80 @@
+# Upstream sync log
+
+This repository (`highresno/vector`) is Magnus's own version of VectorCraft, called **Vector**. It
+is **not** a GitHub fork: it carries the full history of the original, and the original is a git
+remote.
+
+| | |
+|---|---|
+| Original (upstream) | https://github.com/storytold/vectorcraft |
+| Remote name | `upstream` |
+| Base release | **v0.25.2** (`b8e28a9f71e78638233896dab6fd709b423c83e5`, 2026-12-03) |
+| Currently synced to | **v0.25.2** |
+
+## Branches
+
+- `main`: **Stable**, the version Magnus uses every day.
+- `experimental`: **Experimental**, where all AI work lands first. Merged into `main` only when
+  Magnus asks (FORK.md › Merging to Stable).
+- `upstream-sync/<tag>`: a temporary branch for one sync (see below).
+
+## How to sync with the original (procedure for an AI)
+
+Upstream lands many commits a day, mostly from bots. **Sync by release tag, not by single PRs**,
+unless Magnus asks for one specific upstream PR.
+
+1. `git remote add upstream https://github.com/storytold/vectorcraft` (if missing), then
+   `git fetch upstream --tags`.
+2. Pick the target: the newest stable tag (`vX.Y.Z`, no `-rc`, no `-nightly`) newer than
+   "Currently synced to", unless Magnus names another tag.
+3. **Read "Local changes" below first.** For each entry, look at what upstream changed between
+   "Currently synced to" and the target in that entry's files and area
+   (`git diff <synced>..<tag> -- <paths>`, `git log --oneline <synced>..<tag> -- <paths>`).
+4. `git switch -c upstream-sync/<tag> experimental` and `git merge <tag>`.
+5. Resolve conflicts. Rules:
+   - Every local change keeps doing what its **Why** says. Follow its **On sync** note.
+   - **When upstream touched the same area as a local change** (conflict or not: e.g. upstream
+     reworked the same feature, or now offers its own version of it), do not guess. Finish what
+     is clear, then ask Magnus in plain Norwegian, one short question per case: what upstream
+     changed, what his version does, and the options (keep mine / take theirs / combine), with
+     your recommendation. Leave those spots on his version until he answers.
+   - Everything else: take upstream's version.
+6. Quick check only (`cargo check -p vectorcraft -p vectorcraft-hr`, plus the tests named in the
+   local changes you touched). Never build the whole app in the cloud: Magnus's PC builds it.
+7. Append an entry to the log below: tag, commit, date, what was taken, what was skipped or
+   kept local and why, conflicts and how they were resolved, what Magnus decided. Update
+   "Currently synced to".
+8. Push the sync branch merged into `experimental` (Magnus gets it through the update button).
+   Into `main` only when he says so.
+
+To take a single upstream PR instead: `git cherry-pick -m 1 <merge-commit>` (or the PR's commits)
+onto `experimental`, and log it as "cherry-pick" with the PR number.
+
+## Local changes
+
+Everything Magnus has that the original does not, so a sync can tell **his choices** from
+**upstream's defaults**. Whoever adds or changes a local feature adds or updates its entry here in
+the same commit. Format:
+
+```
+### <short name> (since <date>)
+- What: what it does, in a sentence or two.
+- Why: what Magnus wants from it (the intent to protect).
+- Files: paths, and "// fork:" lines.
+- On sync: what to do when upstream changes this area.
+```
+
+### Fork tooling and rules (since 2026-12-04)
+- What: `FORK.md` (rules for AI here), this file, `CLAUDE.md`, `scripts/fork/dev.ps1`.
+- Why: so any AI knows this is Magnus's version, works on `experimental`, and syncs safely.
+- Files: as listed. Upstream has a `CLAUDE.md` that only says `@AGENTS.md`.
+- On sync: keep ours (it includes both FORK.md and AGENTS.md). Never edit upstream's `AGENTS.md`.
+
+## Log
+
+Newest first.
+
+### 2026-12-04: base v0.25.2
+
+- Created this repository from upstream tag `v0.25.2` (`b8e28a9f7`), full history.
+- Nothing skipped.
