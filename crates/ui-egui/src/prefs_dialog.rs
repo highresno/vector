@@ -9,7 +9,7 @@ use craft::color_ui::ui::ColorPickerDialog;
 use craft::host::{PickRequest, Picked};
 use craft::ui::contract::Bind;
 use craft::ui::dialog::{DialogHost, DialogId, PromptChoice, StandardPrompt};
-use craft::ui::patterns::preferences::{PreferencesDraft as _, PreferencesState, PreferencesWindow, SettingsDraft};
+use craft::ui::patterns::preferences::{PreferencesDraft as _, PreferencesMode, PreferencesState, PreferencesWindow, SettingsDraft};
 use craft::ui::runtime::memory::SaveKey;
 use serde_json::{Map, Value, json};
 use vectorcraft_engine::Prefs;
@@ -235,7 +235,11 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut egui::Ui) {
     let mut state = std::mem::take(&mut w.state);
     let out = {
         let mut live = Live { app: &mut *app, w: &mut w };
-        PreferencesWindow::new(Bind::bound(&mut state)).remember(SaveKey::new("vectorcraft.preferences")).show(ui, &mut live)
+        // fork: settings apply as they change, with one OK that closes (like in Photo). See UPSTREAM.md.
+        PreferencesWindow::new(Bind::bound(&mut state))
+            .remember(SaveKey::new("vectorcraft.preferences"))
+            .mode(PreferencesMode::Live)
+            .show(ui, &mut live)
     };
     w.state = state;
     if let Some(request) = out.pick_color {

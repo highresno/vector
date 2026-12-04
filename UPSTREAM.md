@@ -173,6 +173,34 @@ the same commit. Format:
 - On sync: keep the lists to Default plus saved. If upstream adds presets, they stay hidden by
   `hr_listed`. `HR_LAYOUTS = false` brings upstream's lists back.
 
+### Preferences apply as you change them (since 2026-12-04)
+- What: Preferences uses craft's live mode: each change applies at once, and the footer has one
+  OK button that closes the window (no Apply or Cancel).
+- Why: as in Photo, Magnus wants to see a setting take effect right away and close with one button.
+- Files: `.mode(PreferencesMode::Live)` with a `// fork:` line in `show` in
+  `crates/ui-egui/src/prefs_dialog.rs`.
+- On sync: keep the `.mode(...)` line if upstream rewrites the builder call. If upstream adds its
+  own Live/Staged choice, set it to Live.
+
+### Canvas without scroll bars (since 2026-12-04)
+- What: the document canvas shows no scroll bars in any screen mode; panning is Space-drag, the
+  Hand tool and the wheel. The rotate-view compass sits in the corner without leaving room for them.
+- Why: as in Photo, Magnus wants a clean canvas.
+- Files: `HR_NO_SCROLL_BARS` and its checks in `scroll_bars` and `clear_of_scroll_bars` in
+  `crates/ui-egui/src/canvas.rs`.
+- On sync: keep the check at the top of both functions. `HR_NO_SCROLL_BARS = false` brings the
+  bars back.
+
+### Alt+wheel leaves the menu bar alone (since 2026-12-04)
+- What: letting go of Alt after zooming with Alt+wheel no longer puts the keyboard on the menu
+  bar. A plain Alt tap still does.
+- Why: Magnus zooms with Alt+wheel all the time (the same fix as in Photo). craft's key stage
+  ends a lone Alt tap on other keys, clicks and chords, but not on a wheel turn.
+- Files: `crates/ui-egui/src/hr_alt_wheel.rs` (claims the tap through craft's
+  `keys::claim_alt_tap` while Alt is held after a wheel turn, and drops it), plus one `// fork:`
+  line each in `lib.rs` and `app.rs`.
+- On sync: if craft-libs starts counting the wheel itself, delete the module and its two lines.
+
 ## Log
 
 Newest first.
