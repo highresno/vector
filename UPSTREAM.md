@@ -159,6 +159,20 @@ the same commit. Format:
 - On sync: keep `DARK_ONLY`. If upstream adds light themes, schemes or a theme toggle, hide them
   behind `DARK_ONLY` too. `DARK_ONLY = false` brings upstream's choices back.
 
+### Layouts: one Default plus my own (since 2026-12-04)
+- What: the workspace switcher in the title bar, Window › Workspace and Manage Workspaces list one
+  built-in workspace, Essentials, shown as **Default**, then Magnus's saved workspaces. Upstream's
+  other presets (Essentials Classic, Automation, Layout, Painting, Typography, Web, Touch…) are
+  hidden there; a preset that is in use still shows in the switcher until he switches away. New
+  Workspace…, Manage Workspaces… (rename, delete) and Reset stay as upstream has them.
+- Why: Magnus wants one default and his own layouts, not a list of presets he never chose, as in
+  Photo.
+- Files: `HR_LAYOUTS`, `hr_listed`, `hr_name` and `// fork:` lines in `menu_items`, `switcher` and
+  `manage_entries` in `crates/ui-egui/src/workspaces.rs`. The built-ins themselves are unchanged
+  (Preferences' Touch Workspace still works).
+- On sync: keep the lists to Default plus saved. If upstream adds presets, they stay hidden by
+  `hr_listed`. `HR_LAYOUTS = false` brings upstream's lists back.
+
 ## Log
 
 Newest first.

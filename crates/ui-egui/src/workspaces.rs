@@ -204,6 +204,24 @@ impl Workspaces {
 }
 
 pub const ESSENTIALS: &str = "Essentials";
+
+/// fork: the switcher, Window › Workspace and Manage Workspaces list one built-in workspace,
+/// Essentials, named "Default", then Magnus's own (UPSTREAM.md › Layouts: one Default plus my own).
+/// The other built-ins still exist (Touch, `window.workspace` by name). `false` lists them again.
+pub const HR_LAYOUTS: bool = true;
+/// fork: what the lists call Essentials.
+const HR_DEFAULT: &str = "Default";
+
+/// fork: whether the built-in workspace `id` is listed (`current` is the current workspace's id,
+/// listed while it is in use so the switcher can name it).
+fn hr_listed(id: &str, current: &str) -> bool {
+    !HR_LAYOUTS || id == ESSENTIALS_ID || id == current
+}
+
+/// fork: a built-in workspace's name as the lists show it.
+fn hr_name(id: &str, name: &str) -> String {
+    if HR_LAYOUTS && id == ESSENTIALS_ID { HR_DEFAULT.to_string() } else { name.to_string() }
+}
 /// Touch workspace (Window → Workspace → Touch; Preferences › Devices › Enable Touch Workspace).
 pub const TOUCH: &str = "Touch";
 /// The id of [`ESSENTIALS`].
@@ -536,7 +554,12 @@ pub fn rename(ui: &mut UiState, from: &str, to: &str) -> Result<(), String> {
 /// workspace commands.
 pub fn menu_items(saved: &[String]) -> Vec<crate::menus::Node> {
     use crate::menus::{Node, Sep, c, named};
-    let mut v: Vec<Node> = builtins().into_iter().map(|b| named(b.name, "window.workspace", json!({"name": b.name}))).collect();
+    // fork: only Essentials, as "Default" (`HR_LAYOUTS`).
+    let mut v: Vec<Node> = builtins()
+        .into_iter()
+        .filter(|b| hr_listed(&builtin_id(b.name), ESSENTIALS_ID))
+        .map(|b| named(if HR_LAYOUTS && b.name == ESSENTIALS { HR_DEFAULT } else { b.name }, "window.workspace", json!({"name": b.name})))
+        .collect();
     if !saved.is_empty() {
         v.push(Sep);
         v.extend(saved.iter().map(|n| named(n.as_str(), "window.workspace", json!({"name": n}))));
@@ -552,7 +575,16 @@ pub fn menu_items(saved: &[String]) -> Vec<crate::menus::Node> {
 /// Manage Workspaces…; picking a workspace runs `window.workspace`.
 pub fn switcher(app: &mut VectorcraftApp, ui: &mut egui::Ui) {
     let rows = ["window.workspace.reset", "window.workspace.new", "window.workspace.manage"].map(CommandRef::new).to_vec();
-    let shown = WorkspaceSwitcher::new(&app.ui.workspaces.set).commands(rows).look(SelectLook::Quiet).show(ui);
+    // fork: Default and Magnus's own workspaces only (`HR_LAYOUTS`).
+    let mut set = app.ui.workspaces.set.clone();
+    if HR_LAYOUTS {
+        let current = set.current.clone();
+        set.builtin.retain(|w| hr_listed(&w.id, &current));
+        for w in &mut set.builtin {
+            w.name = hr_name(&w.id, &w.name);
+        }
+    }
+    let shown = WorkspaceSwitcher::new(&set).commands(rows).look(SelectLook::Quiet).show(ui);
     if let Some(id) = shown.switched {
         crate::menus::invoke(app, "window.workspace", json!({"name": id}));
     }
@@ -575,7 +607,11 @@ fn manage_entries(ui: &UiState) -> Vec<ListManagerEntry> {
     let row = |w: &NamedWorkspace<String>, kind: u32| {
         ListManagerEntry::new(w.id.clone(), crate::panels::label_or_name(&w.name, kind == BUILTIN).to_string()).kind(kind)
     };
-    set.builtin.iter().map(|w| row(w, BUILTIN)).chain(set.saved.iter().map(|w| row(w, SAVED))).collect()
+    // fork: Default and Magnus's own workspaces only (`HR_LAYOUTS`).
+    let default = |w: &NamedWorkspace<String>| {
+        ListManagerEntry::new(w.id.clone(), if HR_LAYOUTS && w.id == ESSENTIALS_ID { HR_DEFAULT.to_string() } else { crate::panels::label_or_name(&w.name, true).to_string() }).kind(BUILTIN)
+    };
+    set.builtin.iter().filter(|w| hr_listed(&w.id, ESSENTIALS_ID)).map(default).chain(set.saved.iter().map(|w| row(w, SAVED))).collect()
 }
 
 /// Open Manage Workspaces; the dialog is left as it is when it is already open.
