@@ -96,6 +96,7 @@ pub mod updates_ui;
 // fork: Magnus's standard update system (FORK.md).
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) mod hr_update;
+mod hr_search_tap; // fork: UPSTREAM.md › Search on Ctrl+Space
 pub mod workspaces;
 
 #[cfg(test)]

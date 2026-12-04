@@ -115,6 +115,18 @@ the same commit. Format:
 - On sync: keep our files in `assets/app-icon/` and our `ASSETS.md` rows. If upstream adds new
   icon sizes or files, render them from our `vectorcraft.svg` (`packaging/icons.sh`).
 
+### Search on Ctrl+Space (since 2026-12-04)
+- What: a tap of Ctrl+Space (press and release within half a second, no click, scroll or other key
+  in between) opens or closes Search Commands, as in Photo. Held while clicking or dragging,
+  Ctrl+Space is still the momentary Zoom tool. Search keeps upstream's own shortcut too. Unlike
+  Photo, the box opens where upstream puts it (top centre): its placement lives in craft-libs
+  (`CommandPalette`), which this repository doesn't fork.
+- Why: Magnus wants the search one quick keypress away, the same in all his apps.
+- Files: `crates/ui-egui/src/hr_search_tap.rs` (all logic), `// fork:` lines in `lib.rs` and
+  `app.rs` (`hr_search_tap::tick` beside `hr_update::tick`).
+- On sync: if upstream gives Ctrl+Space another meaning or changes the momentary view tools, check
+  that a tap still searches and a hold still zooms; ask Magnus only if the meaning changed.
+
 ## Log
 
 Newest first.
