@@ -412,9 +412,12 @@ fn compass(app: &VectorcraftApp, ui: &mut Ui, space: &CanvasSpace) -> Option<Can
     })
 }
 
+/// fork: the canvas shows no scroll bars, like in Photo; pan with Space-drag or the wheel. See UPSTREAM.md.
+const HR_NO_SCROLL_BARS: bool = true;
+
 /// `rect` without the strips the scroll bars take, in the screen modes that show them ([`scroll_bars`]).
 fn clear_of_scroll_bars(app: &VectorcraftApp, ui: &Ui, rect: egui::Rect) -> egui::Rect {
-    if app.ui.screen_mode >= 2 {
+    if HR_NO_SCROLL_BARS || app.ui.screen_mode >= 2 {
         return rect;
     }
     CanvasScrollbars::clear_of(ui, rect, false, false)
@@ -423,7 +426,7 @@ fn clear_of_scroll_bars(app: &VectorcraftApp, ui: &Ui, rect: egui::Rect) -> egui
 /// The scroll bars along the right and bottom edges (Normal and Full Screen with Menu Bar): the view
 /// a thumb drag or page press moved.
 fn scroll_bars(app: &mut VectorcraftApp, ui: &mut Ui, space: &CanvasSpace) -> Option<CanvasView> {
-    if app.ui.screen_mode >= 2 {
+    if HR_NO_SCROLL_BARS || app.ui.screen_mode >= 2 {
         return None;
     }
     let visible = space.view.visible();
