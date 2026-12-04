@@ -492,6 +492,7 @@ impl VectorcraftApp {
         #[cfg(not(target_arch = "wasm32"))]
         crate::hr_update::tick(self, ctx); // fork
         crate::hr_search_tap::tick(self, ctx); // fork: Ctrl+Space tapped opens Search
+        crate::hr_alt_wheel::tick(ctx); // fork: Alt+wheel leaves the menu bar alone
         // Read the system clipboard only when that alone decides whether Paste is enabled. A
         // background thread reads it where the host gives one (an unresponsive owner must never
         // stall the frame loop); otherwise, or once that thread is gone, it is read here, at most a
