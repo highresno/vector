@@ -664,6 +664,9 @@ fn offered(app: &VectorcraftApp) -> VcNewDocument {
 /// Open New Document on the most recent settings (or Letter), named after the next untitled
 /// document, in Preferences › Units › General.
 pub fn open(app: &mut VectorcraftApp) {
+    if !cfg!(test) && crate::hr_new_doc::open(app) {
+        return; // fork: Photo's New Document (UPSTREAM.md › New Document like Photo)
+    }
     let Some(ctx) = app.ui_ctx.clone() else {
         app.status(tl!("There is no window to show New Document in."));
         return;

@@ -98,6 +98,7 @@ pub mod updates_ui;
 mod hr_alt_wheel; // fork: UPSTREAM.md › Alt+wheel leaves the menu bar alone
 mod hr_layout_switcher; // fork: UPSTREAM.md › Title bar like Photo
 pub(crate) mod hr_look; // fork: UPSTREAM.md › Photo's theme and brightness slider
+mod hr_new_doc; // fork: UPSTREAM.md › New Document like Photo
 mod hr_search_tap; // fork: UPSTREAM.md › Search on Ctrl+Space
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) mod hr_update;
@@ -400,6 +401,7 @@ impl VectorcraftApp {
         let popup = |ctx: &egui::Context| overlay::top(ctx).and_then(|id| overlay::entry(ctx, id)).is_some_and(|e| e.rank == overlay::Rank::Popup);
         self.ui_ctx.as_ref().is_some_and(|ctx| overlay::any_open(ctx, filter) || popup(ctx))
             || self.dialogs().is_some_and(|d| d.with(|h| h.shows_modal()))
+            || self.ui_ctx.as_ref().is_some_and(crate::hr_new_doc::is_open) // fork: UPSTREAM.md › New Document like Photo
     }
 
     /// The background job service: the one the window's host installed, the app's own host (the one

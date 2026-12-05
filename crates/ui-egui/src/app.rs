@@ -732,6 +732,7 @@ impl VectorcraftApp {
             ctx.request_repaint();
         }
         prefs_dialog::show(self, ui);
+        crate::hr_new_doc::show(self, &ctx); // fork: UPSTREAM.md › New Document like Photo
         crate::shortcut_editor::show(self, ui);
         credits::open_taken_link(self);
         palette::show(self, ui);

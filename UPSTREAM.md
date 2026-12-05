@@ -269,6 +269,23 @@ the same commit. Format:
 - On sync: keep both rows hidden. If upstream adds status bar content that matters, add it to the
   pill. `REPLACES_BARS = false` brings the rows back.
 
+### New Document like Photo (since 2026-12-05)
+- What: File › New (Ctrl+N) opens Photo's New Document dialog instead of upstream's: cards on
+  the left (Square 1024 × 1024 px, Full HD 1920 × 1080 px, Last used, presets saved with Add;
+  right-click › Delete on a saved one; double-click creates) and Preset Details on the right with
+  only what a vector document needs: Name + Add, Width/Height with Units, Orientation,
+  Artboards, Color Mode, Raster Effects, Background Contents. The two sizes take their other
+  settings from the Web 1920×1080 preset. Create runs `file.new`, Add `file.newPresets.save`.
+  Upstream's category tabs, bleed, More Settings and Manage Profiles are not shown.
+- Why: Magnus wants the same New Document as Photo in every app, with the settings relevant to
+  each.
+- Files: `crates/ui-egui/src/hr_new_doc.rs` (new; also the Home screen's cards), `// fork:` lines
+  in `lib.rs` (module; `dialog_open` counts it, so shortcuts wait while it shows), `app.rs`
+  (drawn after Preferences), `dialogs/new_document.rs` (`open` shows ours outside tests, so
+  upstream's tests still see upstream's dialog).
+- On sync: if `file.new`'s params or `DocSettings` change, update `PARAMS` and the fields. New
+  Without Dialog stays upstream's.
+
 ## Log
 
 Newest first.
