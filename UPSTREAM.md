@@ -295,6 +295,8 @@ the same commit. Format:
   right-click Remove from Recent / Clear Recent Files, and a last card that opens File › Open.
   Double-clicking the blank background opens a file too. Upstream's templates, community links
   and Learn section are gone.
+- Home is clean like Photo's: while it shows, the dock hides every panel and the Tools rail
+  (`panel_docking.rs`, `HidePanels::All`) and the control bar is not drawn (`app.rs`).
 - Why: Magnus disliked upstream's Home and wants Photo's in every app.
 - Files: `crates/ui-egui/src/canvas/hr_home.rs` (new), `// fork:` lines in `canvas.rs` (module,
   the call instead of `home`, upstream's `home.rs` kept but unused).

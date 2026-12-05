@@ -1373,7 +1373,8 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut egui::Ui, keeps_tools: boo
     // Home leaves a floating Tools palette out of the frame without changing its saved placement.
     // Shift+Tab can still restrict the other visible panels to rails.
     let mut home_panels = app.dock_rt.home_panels.take();
-    let hide = if presenting {
+    // fork: Home is clean like Photo's, with no panels or rails round it (UPSTREAM.md › Home like Photo).
+    let hide = if presenting || crate::menus::home_showing(app) {
         HidePanels::All
     } else if crate::menus::home_showing(app) && floating_window(workspace.layout(), "tools").is_some() {
         let kept = workspace

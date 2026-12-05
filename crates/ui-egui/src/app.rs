@@ -685,7 +685,7 @@ impl VectorcraftApp {
         let shown = AppShell::new(WindowKey::main())
             .title_bar_if(true, |_| None, chrome::app_bar)
             .options_bar(
-                self.ui.control_bar,
+                self.ui.control_bar && !menus::home_showing(self), // fork: Home is clean like Photo's (UPSTREAM.md › Home like Photo)
                 |_| None,
                 |ui, _cx, app: &mut VectorcraftApp| {
                     chrome::control_bar(app, ui);
