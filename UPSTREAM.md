@@ -232,6 +232,24 @@ the same commit. Format:
   clipboard format names, check Photo's `apps/photocraft/src/vector_conversion.rs` and
   `services.rs` still match.
 
+### Title bar like Photo (since 2026-12-05)
+- What: the right end of the title bar reads, from the window controls inwards: the update
+  button, then Photo's **layout switcher**. The **Discord button and the search button are gone**
+  (Ctrl+Space opens Search; Help keeps Discord). The layout switcher is a compact 26 pt control
+  (layout icon, name, chevron, an accent dot when the panels moved since the layout was saved)
+  whose menu lists Default and each saved workspace with a small picture of its panels, which
+  panels it holds, a check on the active one and an "Edited" mark, then Save Changes to "name",
+  Revert to Saved (or Reset Default), Save as New Layout…, Rename… and Delete… (both open Manage
+  Workspaces, Vector's dialog for them).
+- Why: Magnus wants the same title bar and layout menu as Photo, without the clutter.
+- Files: `crates/ui-egui/src/hr_layout_switcher.rs` (new, from Photo's
+  `panels/hr_layout_switcher.rs`), `// fork:` lines in `chrome.rs` (`trailing` filters Discord
+  and Search, `Trailing::Switcher`), `lib.rs`, `workspaces.rs` (`hr_listed`, `hr_name`,
+  `ESSENTIALS_ID` made `pub(crate)`). Upstream's `workspaces::switcher` stays, unused.
+- On sync: if upstream changes the title bar's trailing controls, keep Discord and Search out and
+  our switcher in. The pictures read craft-libs' dock `Layout`/`Node`; if those change shape,
+  adapt `node` (a `_` arm draws a plain panel).
+
 ## Log
 
 Newest first.

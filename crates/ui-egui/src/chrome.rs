@@ -88,7 +88,8 @@ impl Trailing {
                 IconButton::command(IconId::new("search"), PALETTE).label(tl!("Search commands")).show(ui);
             }
             // PLAN: assumed `crate::workspaces::switcher(app: &mut VectorcraftApp, ui: &mut Ui)` (chrome-w14's `WorkspaceSwitcher`).
-            Trailing::Switcher => crate::workspaces::switcher(app, ui),
+            // fork: Photo's layout switcher (UPSTREAM.md › Title bar like Photo).
+            Trailing::Switcher => crate::hr_layout_switcher::switcher(app, ui),
         }
     }
 }
@@ -119,7 +120,10 @@ fn leading(ui: &mut Ui, app: &mut VectorcraftApp) {
 fn trailing(ui: &mut Ui, app: &mut VectorcraftApp) {
     let safe = vectorcraft_plugins::safe_mode::active();
     Row::new().gap(Gap::Item).show(ui, |ui, _| {
-        for t in Trailing::SHOWN.into_iter().filter(|t| safe || *t != Trailing::Safe) {
+        // fork: no Discord and no search button, like Photo (Ctrl+Space opens Search; UPSTREAM.md ›
+        // Title bar like Photo).
+        let photo = |t: &Trailing| !matches!(t, Trailing::Discord | Trailing::Search);
+        for t in Trailing::SHOWN.into_iter().filter(|t| safe || *t != Trailing::Safe).filter(photo) {
             match t.rank() {
                 Some(rank) => {
                     Row::new().fit_rank(rank).show(ui, |ui, _| t.show(app, ui));

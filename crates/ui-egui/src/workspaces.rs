@@ -214,18 +214,18 @@ const HR_DEFAULT: &str = "Default";
 
 /// fork: whether the built-in workspace `id` is listed (`current` is the current workspace's id,
 /// listed while it is in use so the switcher can name it).
-fn hr_listed(id: &str, current: &str) -> bool {
+pub(crate) fn hr_listed(id: &str, current: &str) -> bool {
     !HR_LAYOUTS || id == ESSENTIALS_ID || id == current
 }
 
 /// fork: a built-in workspace's name as the lists show it.
-fn hr_name(id: &str, name: &str) -> String {
+pub(crate) fn hr_name(id: &str, name: &str) -> String {
     if HR_LAYOUTS && id == ESSENTIALS_ID { HR_DEFAULT.to_string() } else { name.to_string() }
 }
 /// Touch workspace (Window → Workspace → Touch; Preferences › Devices › Enable Touch Workspace).
 pub const TOUCH: &str = "Touch";
 /// The id of [`ESSENTIALS`].
-const ESSENTIALS_ID: &str = "essentials";
+pub(crate) const ESSENTIALS_ID: &str = "essentials";
 
 /// A built-in workspace: its name, the panels it brings to the front of their groups, the number
 /// of columns its Tools panel lays the tools out in, and its record.
