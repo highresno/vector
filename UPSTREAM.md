@@ -331,8 +331,10 @@ the same commit. Format:
 - What: on the canvas every tool shows Photo's pointer: a small modern arrow (light, dark edge)
   with the tool's toolbar icon in a white box below and to the right; the click lands on the
   arrow's tip. General › "Crosshair Pointer with Tool Icon" (and Use Precise Cursors / Caps
-  Lock) swaps the arrow for a small crosshair. It is one OS cursor bitmap, so it follows the
-  hardware pointer with no lag. Pointers that carry meaning keep upstream's: Pen +/−/close/
+  Lock) swaps the arrow for a small crosshair. As in Photo the arrow is an OS cursor bitmap
+  (it follows the hardware pointer with no lag) and the icon box is painted beside it, fading out
+  while a mouse button is held. (The first version compared pass numbers in the output hook one
+  pass too late, so it always fell back to a plain crosshair.) Pointers that carry meaning keep upstream's: Pen +/−/close/
   continue, copy and move badges, resize/rotate/shear, type I-beams, hand, zoom, eyedropper,
   eraser and blob brush circles, and the marked pencil/blend/shape builder pointers.
 - Why: Magnus wants the same cursor method as Photo, which feels much smoother.

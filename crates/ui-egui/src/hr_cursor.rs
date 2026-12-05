@@ -1,14 +1,15 @@
 //! fork: Photo's tool pointers (UPSTREAM.md › Tool icon cursors). On the canvas a tool shows a
 //! small modern arrow (or, with General › Crosshair Pointer with Tool Icon, a small crosshair)
 //! with the tool's toolbar icon in a white box below and to the right of it. The click lands on
-//! the arrow's tip (the crosshair's centre). It is handed to the OS as one cursor bitmap, so it
-//! moves with the hardware pointer instead of being painted a frame late. Pointers that say
+//! the arrow's tip (the crosshair's centre). As in Photo the arrow is an OS cursor bitmap, so it
+//! moves with the hardware pointer, and the icon box is painted by the app beside it, fading out
+//! while a mouse button is held and back in on release. Pointers that say
 //! something (Pen +/−, copy, resize and rotate, type, hand, zoom, eyedropper, brush outlines)
 //! keep upstream's.
 //!
 //! How it gets out: the canvas asks for [`MARKER`] in place of its cursor and notes the bitmap it
 //! wants; a plugin's output hook, which runs after the framework has settled the frame's cursor,
-//! swaps the marker for the bitmap. When anything else (a panel, a resize handle) wins the
+//! swaps the marker for the arrow bitmap. When anything else (a panel, a resize handle) wins the
 //! cursor, the marker is not in the output and nothing is swapped.
 
 use std::sync::Arc;
@@ -37,10 +38,12 @@ const INK: &str = "#111111";
 /// The largest cursor bitmap side the OS takes.
 const MAX_SIDE: f32 = 256.0;
 
-/// What the canvas wants this pass: the icon, the crosshair lead, and the pass it was asked in.
+/// How long the icon box takes to fade out on a press and back in on release, in seconds.
+const FADE: f32 = 0.12;
+
+/// What the canvas wants: the crosshair lead or the arrow, and the pass it was asked in.
 #[derive(Clone, Copy)]
 struct Wanted {
-    icon: &'static str,
     cross: bool,
     pass: u64,
 }
@@ -70,26 +73,56 @@ fn plain(c: Cursor) -> bool {
     ) || c.stand_in() == Some(Cursor::Crosshair)
 }
 
-/// The SVG of an app icon, as registered.
-fn raw_svg(name: &str) -> Option<&'static [u8]> {
-    crate::icon_huge::ICONS.iter().find(|(n, _)| *n == name).map(|(_, svg)| *svg)
+/// Whether `name` is a registered app icon.
+fn has_icon(name: &str) -> bool {
+    crate::icon_huge::ICONS.iter().any(|(n, _)| *n == name)
 }
 
-/// The canvas's cursor for `tool` showing the engine cursor `c`: the marker for the boxed
-/// pointer when `c` is plain and the tool has an icon, else `None` (upstream's cursor).
+/// The canvas's cursor for `tool` showing the engine cursor `c`: the marker for the arrow bitmap
+/// when `c` is plain and the tool has an icon, with the icon box painted beside the pointer; else
+/// `None` (upstream's cursor).
 pub(crate) fn boxed(ctx: &egui::Context, tool: &str, c: Cursor, crosshair: bool) -> Option<cb::Cursor> {
-    if cfg!(target_arch = "wasm32") || !plain(c) {
+    if cfg!(target_arch = "wasm32") || ctx.viewport_id() != egui::ViewportId::ROOT || !plain(c) {
         return None;
     }
     let icon = crate::icons::tool_icon(vectorcraft_tools::tool_info(tool)?.icon);
-    raw_svg(icon)?;
+    if !has_icon(icon) {
+        return None;
+    }
+    let at = ctx.input(|i| i.pointer.hover_pos())?;
     ensure_plugin(ctx);
-    let w = Wanted { icon, cross: crosshair, pass: ctx.cumulative_pass_nr() };
-    ctx.data_mut(|d| d.insert_temp(wanted_id(), w));
+    let pass = ctx.cumulative_pass_nr();
+    ctx.data_mut(|d| d.insert_temp(wanted_id(), Wanted { cross: crosshair, pass }));
+    // Once a pass, however often the canvas asks.
+    let painted = egui::Id::unique("hr-cursor-painted");
+    if ctx.data(|d| d.get_temp::<u64>(painted)) != Some(pass) {
+        ctx.data_mut(|d| d.insert_temp(painted, pass));
+        paint_box(ctx, icon, crosshair, at);
+    }
     Some(cb::Cursor::System(cb::CursorIcon::Cell))
 }
 
-/// Swaps the marker for the bitmap once the frame's cursor is settled.
+/// The icon box, painted above everything beside the click point `at`. It fades out while any
+/// mouse button is down (a drag, a marquee, a move) and back in on release, as in Photo.
+fn paint_box(ctx: &egui::Context, name: &'static str, cross: bool, at: egui::Pos2) {
+    let shown = ctx.animate_bool_with_time(egui::Id::unique("hr-cursor-box"), !ctx.input(|i| i.pointer.any_down()), FADE);
+    if shown <= 0.0 {
+        return;
+    }
+    let (hot, corner) = layout(cross);
+    let origin = at - hot;
+    let area = egui::Area::new(egui::Id::unique("hr-cursor-area")).order(egui::Order::Tooltip).fixed_pos(origin).constrain(false).interactable(false);
+    area.show(ctx, |ui| {
+        ui.multiply_opacity(shown);
+        let r = egui::Rect::from_min_size(origin + corner, Vec2::splat(BOX));
+        let painter = ui.painter();
+        painter.rect_stroke(r.expand(0.5), BOX_RADIUS + 0.5, egui::Stroke::new(1.0, egui::Color32::from_white_alpha(150)), egui::StrokeKind::Outside);
+        painter.rect(r, BOX_RADIUS, egui::Color32::WHITE, egui::Stroke::new(1.0, egui::Color32::from_black_alpha(140)), egui::StrokeKind::Inside);
+        crate::hr_look::paint_icon(ui, r, name, BOX_ICON, egui::Color32::from_rgb(0x11, 0x11, 0x11));
+    });
+}
+
+/// Swaps the marker for the arrow bitmap once the frame's cursor is settled.
 struct Swap;
 
 impl egui::Plugin for Swap {
@@ -101,14 +134,16 @@ impl egui::Plugin for Swap {
         if output.platform_output.cursor_icon != MARKER {
             return;
         }
-        let wanted = ctx.data(|d| d.get_temp::<Wanted>(wanted_id())).filter(|w| w.pass == ctx.cumulative_pass_nr());
+        // The hook runs after the pass has ended, which has already counted it.
+        let now = ctx.cumulative_pass_nr();
+        let wanted = ctx.data(|d| d.get_temp::<Wanted>(wanted_id())).filter(|w| w.pass + 1 >= now);
         let scale = if ctx.os() == egui::os::OperatingSystem::Mac { ctx.zoom_factor() } else { ctx.pixels_per_point() };
-        match wanted.and_then(|w| cached(ctx, w.icon, w.cross, scale)) {
+        match wanted.and_then(|w| cached(ctx, w.cross, scale)) {
             Some(image) => {
                 output.platform_output.cursor_image = Some(image);
-                output.platform_output.cursor_icon = CursorIcon::None;
+                output.platform_output.cursor_icon = CursorIcon::Default;
             }
-            None => output.platform_output.cursor_icon = CursorIcon::Crosshair,
+            None => output.platform_output.cursor_icon = CursorIcon::Default,
         }
     }
 }
@@ -120,64 +155,44 @@ fn ensure_plugin(ctx: &egui::Context) {
 }
 
 #[derive(Clone, Default)]
-struct Cache(Vec<(&'static str, bool, u32, Option<CustomCursorImage>)>);
+struct Cache(Vec<(bool, u32, Option<CustomCursorImage>)>);
 
-/// One bitmap per icon, lead and density, failures included so a broken SVG isn't retried.
-fn cached(ctx: &egui::Context, name: &'static str, cross: bool, scale: f32) -> Option<CustomCursorImage> {
+/// One arrow (or crosshair) bitmap per style and density, failures included so a broken SVG isn't
+/// retried every frame.
+fn cached(ctx: &egui::Context, cross: bool, scale: f32) -> Option<CustomCursorImage> {
     let id = egui::Id::unique("hr-cursor-cache");
     let key = scale.to_bits();
-    if let Some(hit) = ctx.data_mut(|d| {
-        d.get_temp_mut_or_default::<Cache>(id).0.iter().find(|(n, c, k, _)| *n == name && *c == cross && *k == key).map(|(.., i)| i.clone())
-    }) {
+    if let Some(hit) = ctx.data_mut(|d| d.get_temp_mut_or_default::<Cache>(id).0.iter().find(|(c, k, _)| *c == cross && *k == key).map(|(.., i)| i.clone())) {
         return hit;
     }
-    let image = rasterize(name, cross, scale);
+    let image = rasterize(cross, scale);
     ctx.data_mut(|d| {
         let cache = d.get_temp_mut_or_default::<Cache>(id);
-        if cache.0.len() >= 128 {
+        if cache.0.len() >= 16 {
             cache.0.clear();
         }
-        cache.0.push((name, cross, key, image.clone()));
+        cache.0.push((cross, key, image.clone()));
     });
     image
 }
 
-/// The click point and the box's top-left corner, in points from the bitmap's origin.
+/// The click point and the box's top-left corner, in points from the pointer's origin.
 fn layout(cross: bool) -> (Vec2, Vec2) {
-    if cross {
-        (CROSS_CENTRE, CROSS_CENTRE + Vec2::splat(8.0 + BOX_DISTANCE))
-    } else {
-        (ARROW_TIP, ARROW_TIP + vec2(10.0, 12.0) + Vec2::splat(BOX_DISTANCE))
-    }
+    if cross { (CROSS_CENTRE, CROSS_CENTRE + Vec2::splat(8.0 + BOX_DISTANCE)) } else { (ARROW_TIP, ARROW_TIP + vec2(10.0, 12.0) + Vec2::splat(BOX_DISTANCE)) }
 }
 
-/// The tool icon's SVG as a nested, positioned element in black.
-fn nested_icon(name: &str, x: f32, y: f32, side: f32) -> Option<String> {
-    let svg = std::str::from_utf8(raw_svg(name)?).ok()?;
-    let svg = svg.get(svg.find("<svg")?..)?;
-    let end = svg.find('>')?;
-    let (root, rest) = svg.split_at(end);
-    let mut root = root.to_string();
-    for attr in ["width=\"24\"", "height=\"24\""] {
-        root = root.replacen(attr, "", 1);
-    }
-    let root = root.replacen("<svg", &format!("<svg x=\"{x:.3}\" y=\"{y:.3}\" width=\"{side:.3}\" height=\"{side:.3}\""), 1);
-    Some(format!("{root}{rest}").replace("currentColor", INK).replace("stroke-width=\"2\"", "stroke-width=\"1.75\""))
-}
-
-/// The pointer as a cursor bitmap at `scale` pixels per point, hotspot on the click point.
-pub(crate) fn rasterize(name: &str, cross: bool, scale: f32) -> Option<CustomCursorImage> {
+/// The arrow (or crosshair) as a cursor bitmap at `scale` pixels per point, hotspot on its tip
+/// (centre).
+pub(crate) fn rasterize(cross: bool, scale: f32) -> Option<CustomCursorImage> {
     if !scale.is_finite() || scale <= 0.0 || scale > 16.0 {
         return None;
     }
-    let (hot, corner) = layout(cross);
-    let (w_pt, h_pt) = (corner.x + BOX + 2.0, corner.y + BOX + 2.0);
-    let (w, h) = ((w_pt * scale).ceil(), (h_pt * scale).ceil());
-    if w < 1.0 || h < 1.0 || w > MAX_SIDE || h > MAX_SIDE {
+    let (hot, _) = layout(cross);
+    let side_pt: f32 = if cross { 14.0 } else { 20.0 };
+    let side = (side_pt * scale).ceil();
+    if side < 1.0 || side > MAX_SIDE {
         return None;
     }
-    let inset = (BOX - BOX_ICON) / 2.0;
-    let icon = nested_icon(name, corner.x + inset, corner.y + inset, BOX_ICON)?;
     let lead = if cross {
         format!(
             "<path d=\"{CROSS}\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"{CROSS}\" stroke=\"{INK}\" stroke-width=\"1.2\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"7\" cy=\"7\" r=\"0.9\" fill=\"{INK}\"/>"
@@ -185,26 +200,11 @@ pub(crate) fn rasterize(name: &str, cross: bool, scale: f32) -> Option<CustomCur
     } else {
         format!("<path d=\"{ARROW}\" fill=\"#ffffff\" stroke=\"{INK}\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>")
     };
-    let (bx, by) = (corner.x, corner.y);
-    let svg = format!(
-        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}\" height=\"{h}\" viewBox=\"0 0 {w_pt:.3} {h_pt:.3}\">{lead}\
-         <rect x=\"{:.3}\" y=\"{:.3}\" width=\"{:.3}\" height=\"{:.3}\" rx=\"{:.3}\" fill=\"none\" stroke=\"#ffffff\" stroke-opacity=\"0.6\" stroke-width=\"1\"/>\
-         <rect x=\"{:.3}\" y=\"{:.3}\" width=\"{:.3}\" height=\"{:.3}\" rx=\"{:.3}\" fill=\"#ffffff\" stroke=\"#000000\" stroke-opacity=\"0.55\" stroke-width=\"1\"/>{icon}</svg>",
-        bx - 0.5,
-        by - 0.5,
-        BOX + 1.0,
-        BOX + 1.0,
-        BOX_RADIUS + 0.5,
-        bx + 0.5,
-        by + 0.5,
-        BOX - 1.0,
-        BOX - 1.0,
-        BOX_RADIUS - 0.5,
-    );
-    let (wp, hp) = (w as u32, h as u32);
+    let svg = format!("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{side}\" height=\"{side}\" viewBox=\"0 0 {side_pt} {side_pt}\">{lead}</svg>");
+    let px = side as u32;
     let image = egui_extras::image::load_svg_bytes_with_size(
         svg.as_bytes(),
-        egui::load::SizeHint::Size { width: wp, height: hp, maintain_aspect_ratio: false },
+        egui::load::SizeHint::Size { width: px, height: px, maintain_aspect_ratio: false },
         &Default::default(),
     )
     .ok()?;
@@ -221,21 +221,14 @@ pub(crate) fn rasterize(name: &str, cross: bool, scale: f32) -> Option<CustomCur
 mod tests {
     use super::*;
 
-    /// Every tool whose icon the box shows makes a bitmap, its hotspot near the top-left, away from
-    /// the box.
     #[test]
-    fn every_tool_pointer_rasterizes_with_its_hotspot_on_the_pointer() {
-        for tool in vectorcraft_tools::catalog::all_tools() {
-            let name = crate::icons::tool_icon(tool.icon);
-            if raw_svg(name).is_none() {
-                continue;
-            }
-            for cross in [false, true] {
-                for scale in [1.0, 1.5, 2.0] {
-                    let img = rasterize(name, cross, scale).unwrap_or_else(|| panic!("{} at {scale}", tool.id));
-                    let [hx, hy] = img.hotspot;
-                    assert!(hx < img.size[0] / 3 && hy < img.size[1] / 3, "{}", tool.id);
-                }
+    fn arrow_and_crosshair_bitmaps_put_the_hotspot_on_the_pointer() {
+        for cross in [false, true] {
+            for scale in [1.0, 1.5, 2.0] {
+                let img = rasterize(cross, scale).unwrap_or_else(|| panic!("cross {cross} at {scale}"));
+                let [hx, hy] = img.hotspot;
+                let i = (usize::from(hy) * usize::from(img.size[0]) + usize::from(hx)) * 4;
+                assert!(img.rgba.get(i + 3).is_some_and(|a| *a > 0), "cross {cross} at {scale}");
             }
         }
     }
