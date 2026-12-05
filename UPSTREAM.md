@@ -80,8 +80,9 @@ the same commit. Format:
   Hugeicons refresh glyph, the progress ring on its own edge, Photo's colours and type.
   Since 2026-12-05 the Build step shows the time spent ("Compiling the app · 4:12") and its bar
   keeps creeping while the last, big parts compile, so a long build no longer looks stuck at 88 %.
-  `[profile.hr.package.*]` gives the engine and the UI 256 codegen units (and the UI opt-level
-  2), so an incremental build recompiles only what a change touched instead of most of the crate.
+  `[profile.hr.package.*]` gives the engine 256 codegen units and the UI 64 at opt-level 3, so
+  an incremental build recompiles only what a change touched instead of most of the crate (the
+  UI was at 256 units and opt-level 2 for a while; it felt laggy).
 - Why: Magnus iterates fast with AI and wants to see changes within seconds, never wait for
   GitHub builds, and never be "updated" back to the original. **Upstream's own updater must stay
   switched off**: it would offer storytold's releases and replace his version.

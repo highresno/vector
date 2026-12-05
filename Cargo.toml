@@ -202,14 +202,15 @@ incremental = true
 
 # fork: the two giant crates (the engine, ~485k lines, and the UI, ~220k) are split into many
 # small codegen units, so an incremental build recompiles only the units a change touches and
-# uses every core; with 16 big units a one-line change recompiled most of the crate. The UI is
-# built at opt-level 2: it is interface code, and 2 compiles noticeably faster than 3.
+# uses every core; with 16 big units a one-line change recompiled most of the crate. The UI went
+# back to opt-level 3 with 64 units (2026-12-05): at opt-level 2 and 256 units the canvas and
+# panels felt laggy next to Photo.
 [profile.hr.package.vectorcraft-engine]
 codegen-units = 256
 
 [profile.hr.package.vectorcraft-ui-egui]
-codegen-units = 256
-opt-level = 2
+codegen-units = 64
+opt-level = 3
 
 [patch.crates-io]
 hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "052344f6f86bbcbf44d97259a5720bf7049b2637" }
