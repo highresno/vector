@@ -201,6 +201,21 @@ the same commit. Format:
   line each in `lib.rs` and `app.rs`.
 - On sync: if craft-libs starts counting the wheel itself, delete the module and its two lines.
 
+### Vector art into Photo as a Smart Object (since 2026-12-05)
+- What: each update also builds `vectorcraft-cli` and installs it beside the app
+  (`%LOCALAPPDATA%\VectorCraftHR\app\current\vectorcraft-cli.exe`). Photo uses it to show and
+  edit Illustrator art (AI/PDF/EPS) pasted as a Smart Object. Copy itself needs no change: on
+  Windows upstream's Copy already puts SVG (`image/svg+xml`), PDF (`Portable Document Format`,
+  also what Photoshop reads), PNG and a bitmap on the clipboard, and Vector opens the file Photo
+  hands it (through the `vectorcraft-hr.exe` launcher) and saves back to it.
+- Why: Magnus wants the Illustrator → Photoshop workflow between his apps: copy in Vector, paste
+  in Photo as a Smart Object, double-click to edit in Vector, save, and Photo updates the layer.
+- Files: `CLI` and the `-p CLI` build and copy in `crates/ui-egui/src/hr_update/engine.rs`. The
+  rest lives in Photo (`highresno/photocraft`, its UPSTREAM.md entry of the same name).
+- On sync: if upstream renames `vectorcraft-cli`, changes its `mcp` conversion commands or the
+  clipboard format names, check Photo's `apps/photocraft/src/vector_conversion.rs` and
+  `services.rs` still match.
+
 ## Log
 
 Newest first.

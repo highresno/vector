@@ -15,6 +15,9 @@ pub const REPO: &str = "highresno/vector";
 
 /// The app binary and package the update job builds.
 pub const APP: &str = "vectorcraft";
+/// The command-line tool built and installed beside the app: Photo uses it to show and edit
+/// Illustrator art (AI/PDF/EPS) pasted as a Smart Object.
+pub const CLI: &str = "vectorcraft-cli";
 
 /// The launcher and swap helper (`apps/vectorcraft-hr`).
 pub const HELPER: &str = "vectorcraft-hr";
@@ -338,7 +341,7 @@ fn job(home: &Path, channel: Channel, build_total: usize, cancel: &Arc<AtomicBoo
     let target = home.join("target");
     let mut cmd = Command::new("cargo");
     cmd.current_dir(&src)
-        .args(["build", "--profile", "hr", "-p", APP, "--message-format=json-render-diagnostics"])
+        .args(["build", "--profile", "hr", "-p", APP, "-p", CLI, "--message-format=json-render-diagnostics"])
         .env("CARGO_TARGET_DIR", &target)
         .env("VECTORCRAFT_BUILD_SHA", &commit)
         .stdin(Stdio::null())
@@ -435,6 +438,8 @@ fn job(home: &Path, channel: Channel, build_total: usize, cancel: &Arc<AtomicBoo
     let _ = std::fs::remove_dir_all(&staged);
     std::fs::create_dir_all(&staged).map_err(|e| JobMsg::Failed(e.to_string()))?;
     std::fs::copy(&built, staged.join(exe_name(APP))).map_err(|e| JobMsg::Failed(format!("could not stage the build: {e}")))?;
+    // The CLI is a helper for Photo: a missing one doesn't stop the update.
+    let _ = std::fs::copy(target.join("hr").join(exe_name(CLI)), staged.join(exe_name(CLI)));
     let stage = serde_json::json!({ "channel": channel, "commit": commit, "message": message });
     std::fs::write(staged.join("stage.json"), stage.to_string()).map_err(|e| JobMsg::Failed(e.to_string()))?;
     send(TEST, 3, 98.0, String::new());
