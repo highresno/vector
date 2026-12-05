@@ -286,6 +286,19 @@ the same commit. Format:
 - On sync: if `file.new`'s params or `DocSettings` change, update `PARAMS` and the fields. New
   Without Dialog stays upstream's.
 
+### Home like Photo (since 2026-12-05)
+- What: the Home screen is Photo's: one centred column with the Vector icon and name, the New
+  Document cards (one click creates), and Recent as a grid of cards with previews (a native
+  file's embedded preview, else its first artboard drawn) or as a list, with a hover × and
+  right-click Remove from Recent / Clear Recent Files, and a last card that opens File › Open.
+  Double-clicking the blank background opens a file too. Upstream's templates, community links
+  and Learn section are gone.
+- Why: Magnus disliked upstream's Home and wants Photo's in every app.
+- Files: `crates/ui-egui/src/canvas/hr_home.rs` (new), `// fork:` lines in `canvas.rs` (module,
+  the call instead of `home`, upstream's `home.rs` kept but unused).
+- On sync: keep the call to `hr_home::home`. If upstream changes how recent files are kept
+  (`io::recent_files`, `ui.recent_files`) or opened (`io::open_reporting`), follow it there.
+
 ## Log
 
 Newest first.

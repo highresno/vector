@@ -31,7 +31,9 @@ mod drops;
 mod fill;
 mod grid;
 mod guides;
+#[allow(dead_code)] // fork: upstream's Home, replaced by hr_home (UPSTREAM.md › Home like Photo)
 mod home;
+mod hr_home; // fork: UPSTREAM.md › Home like Photo
 pub(crate) mod marks;
 mod outline;
 mod overlays;
@@ -47,7 +49,6 @@ mod widgets;
 
 pub use cursor::{HOVER_STILL_SECS, STILL_SECS, ViewKey};
 pub use fill::Fill;
-use home::home;
 pub use panes::{Layout as TileLayout, Panes};
 pub(crate) use panes::{consolidate, pane, tile, tiled_area};
 pub(crate) use raster::{KeptFrame, color_image, color_image_owned, render_job};
@@ -120,7 +121,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
         app.canvas.momentary = None;
         // No type editor shows to lose the keys: the marked text stays as typed.
         crate::type_editing::keep_marked_text(app);
-        home(app, ui, full);
+        hr_home::home(app, ui, full); // fork: Photo's Home (UPSTREAM.md › Home like Photo)
         return;
     }
     // A document opened straight through the session has no view yet.
