@@ -348,6 +348,8 @@ pub const PREF_SPECS: &[PrefSpec] = &[
         "Brightness",
         choice(&[("dark", "Dark"), ("mediumDark", "Medium Dark"), ("mediumLight", "Medium Light"), ("light", "Light")])
     ),
+    // fork: Photo's UI Brightness slider (UPSTREAM.md › Photo's theme and brightness slider).
+    p!("uiBrightnessLevel", "User Interface", "", "UI Brightness", int(1, 10)),
     p!("uiColorScheme", "User Interface", "", "Color Scheme", choice(&[("modern", "Modern"), ("classic", "Classic")])),
     p!(
         "uiAccent",

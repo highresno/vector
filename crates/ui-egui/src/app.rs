@@ -776,6 +776,12 @@ pub(crate) fn root_env(prefs: &vectorcraft_engine::Prefs, native_ppp: f32, print
     let (theme, mode, accent) = theme::root_theme(prefs);
     let scaling = applied_ui_scaling(prefs.ui_scaling);
     let mut root = RootEnv::new().theme(theme).mode(mode).accent(accent).scale(Scale::new(scaling)).tooltips(prefs.show_tool_tips);
+    // fork: Photo's one dark theme at the UI Brightness slider's step; no accent choice (UPSTREAM.md ›
+    // Photo's theme and brightness slider).
+    crate::hr_look::set_level(prefs.ui_brightness_level);
+    if let Some(def) = crate::hr_look::theme_def(prefs.ui_brightness_level) {
+        root = root.library_theme(def).accent(None);
+    }
     // Keep drawing pointers legible over artwork in either interface theme.
     root.values.set(craft::ui::primitives::DrawingCursorLook::Monochrome);
     // Painted tool cursors grow with UI Scaling only when Scale Cursor Proportional to UI is on.

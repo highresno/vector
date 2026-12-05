@@ -130,6 +130,9 @@ impl Live<'_> {
             "linuxDisplayServer" => cfg!(target_os = "linux"),
             // fork: one look, Modern; no Classic scheme picker (UPSTREAM.md › Dark interface only).
             "uiColorScheme" => !crate::theme::DARK_ONLY,
+            // fork: Photo's UI Brightness slider replaces the four levels, and the accent is Photo's
+            // (UPSTREAM.md › Photo's theme and brightness slider).
+            "uiBrightness" | "uiAccent" => !crate::theme::DARK_ONLY,
             "monitorProfileDisplay" | "lowLatencyDrawing" => !cfg!(target_arch = "wasm32"),
             // Only where the session keeps script grants: not without a settings folder, and not on the web.
             script_access::KEY => self.w.script_access.is_some(),
@@ -207,7 +210,7 @@ impl Live<'_> {
         let custom = |label: &'static str| self.row(key, label, sp.label, RowKind::Custom);
         let kind = match sp.kind {
             PrefKind::Bool => RowKind::Bool(self.bool_of(key)),
-            PrefKind::Num { .. } | PrefKind::Int { .. } if matches!(key, "uiScaling" | "anchorSize") => return custom(label),
+            PrefKind::Num { .. } | PrefKind::Int { .. } if matches!(key, "uiScaling" | "anchorSize" | "uiBrightnessLevel") => return custom(label),
             PrefKind::Num { min, max, unit } => {
                 let field = RowKind::float(self.num_of(key).unwrap_or(min), min..=max, 3);
                 match counted(unit) {
@@ -365,6 +368,8 @@ impl PreferencesModel for Live<'_> {
         match key {
             "uiScaling" => self.slider(ui, key, 0.75..=2.0, 0.05, Some(UnitKind::Times), |v| json!(v)),
             "anchorSize" => self.slider(ui, key, 1.0..=7.0, 1.0, None, |v| json!(v.round() as i64)),
+            // fork: Photo's UI Brightness slider (UPSTREAM.md › Photo's theme and brightness slider).
+            "uiBrightnessLevel" => self.slider(ui, key, 1.0..=10.0, 1.0, None, |v| json!(v.round() as i64)),
             "editOriginal" => {
                 let enabled = self.enabled(key);
                 crate::original_editor::show(self.app, ui, enabled);

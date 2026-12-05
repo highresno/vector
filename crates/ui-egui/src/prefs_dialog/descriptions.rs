@@ -256,6 +256,7 @@ pub(crate) const DESCRIPTIONS: &[(&str, &str)] = &[
     ("scratchSecondary", "The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet."),
     // User Interface
     ("uiBrightness", "How light or dark the interface is."),
+    ("uiBrightnessLevel", "How light the dark interface is: 1 is the darkest grey, 10 a mid-dark grey."), // fork
     ("uiColorScheme", "The set of colors the interface is drawn in."),
     ("uiAccent", "The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own."),
     (

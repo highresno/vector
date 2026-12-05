@@ -233,6 +233,9 @@ pub struct Prefs {
     pub scratch_secondary: String,
     // User Interface
     pub ui_brightness: String,
+    /// fork: User Interface › UI Brightness, 1 (darker) to 10 (mid-dark grey), Photo's one dark
+    /// theme (UPSTREAM.md › Photo's theme and brightness slider).
+    pub ui_brightness_level: u32,
     /// User Interface › Accent Color: the colour of what is on, chosen or focused.
     pub ui_accent: String,
     /// User Interface › Color Scheme: "modern" (with the accent above) or "classic" (neutral
@@ -596,6 +599,7 @@ impl Default for Prefs {
             scratch_primary: s("Startup"),
             scratch_secondary: s("None"),
             ui_brightness: s("mediumDark"),
+            ui_brightness_level: 5, // fork
             ui_accent: s("coral"),
             ui_color_scheme: s("modern"),
             canvas_color: s("matchUi"),

@@ -96,6 +96,7 @@ pub mod unsaved;
 pub mod updates_ui;
 // fork: Magnus's standard update system (FORK.md).
 mod hr_alt_wheel; // fork: UPSTREAM.md › Alt+wheel leaves the menu bar alone
+pub(crate) mod hr_look; // fork: UPSTREAM.md › Photo's theme and brightness slider
 mod hr_search_tap; // fork: UPSTREAM.md › Search on Ctrl+Space
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) mod hr_update;

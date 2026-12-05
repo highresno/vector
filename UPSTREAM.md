@@ -151,20 +151,27 @@ the same commit. Format:
   `RENAME` map; a new Lucide name takes its Hugeicons twin of the same name if one exists. If
   upstream changes a tool's icon name in `tool_icon`, keep our `hr-*` line or drop it.
 
-### Dark interface only (since 2026-12-04)
-- What: the interface is always dark, in the Modern scheme. Preferences › User Interface offers
-  only Dark and Medium Dark (Medium Dark is the default); the Color Scheme row (Modern/Classic) is
-  hidden. A saved Light or Medium Light reads as Medium Dark, a saved Classic as Modern. The accent
-  colour picker stays. Photo's 1 to 10 UI Brightness slider is not ported: VectorCraft's colours
-  come from craft-libs theme files, so its two dark levels are the brightness choice here.
-- Why: Magnus uses only a dark interface and sees light modes and other themes as clutter, as in
-  Photo (UPSTREAM.md there › One dark theme).
-- Files: `DARK_ONLY`, `offered` and the guard in `root_theme` in `crates/ui-egui/src/theme.rs`;
-  `// fork:` lines in `prefs_dialog/model.rs` (`visible`, the `PrefKind::Choice` arm); tests in
-  `prefs_dialog/tests.rs` (one set to "dark", the Classic-scheme test ignored). The engine's
-  preference values are unchanged, so syncs merge cleanly.
-- On sync: keep `DARK_ONLY`. If upstream adds light themes, schemes or a theme toggle, hide them
-  behind `DARK_ONLY` too. `DARK_ONLY = false` brings upstream's choices back.
+### Photo's theme and brightness slider (since 2026-12-05)
+- What: the whole app wears Photo's one dark theme: Photo's lightened Studio greys, its violet
+  accent and its text colours, built as a craft theme at runtime. Preferences › User Interface ›
+  **UI Brightness** is Photo's slider, 1 to 10 (default 5), that moves every surface, border and
+  text colour together between a darker grey (step 1, panels #232326) and a mid-dark grey (step
+  10, panels #36363A). The Brightness levels, Color Scheme and Accent Color rows are hidden; saved
+  values for them are kept but not used. (Earlier, 2026-12-04, the app kept VectorCraft Modern in
+  Dark and Medium Dark only; the `DARK_ONLY` guards from then stay.)
+- Why: Magnus wants Vector to look exactly like Photo, the reference for his app family, with the
+  same brightness slider.
+- Files: `crates/ui-egui/src/hr_look.rs` (Photo's `studio_tokens` copied as they are, the theme
+  file per step, `Tokens` for the fork's own painted controls), the `// fork:` lines in
+  `app.rs` (`root_env`: `library_theme`), `lib.rs`, `prefs_dialog/model.rs` (rows hidden, the
+  slider row), `prefs_dialog/descriptions.rs`, `uiBrightnessLevel` in
+  `crates/engine/src/prefs.rs` (`ui_brightness_level`) and `cmd/prefscmds.rs`. Still from the
+  dark-only change: `DARK_ONLY`, `offered` and the guard in `root_theme` in `theme.rs`, tests in
+  `prefs_dialog/tests.rs`.
+- On sync: keep `library_theme` in `root_env` after upstream's theme choice. If craft-libs renames
+  colour roles (`surface.*`, `text.*`, `line.*`, `state.*`, `accent.*`), update `theme_json`; the
+  test `hr_look::every_level_is_a_valid_theme` fails if the file is refused. If Photo changes its
+  Studio colours, copy them into `Tokens::at` and `lightest`.
 
 ### Layouts: one Default plus my own (since 2026-12-04)
 - What: the workspace switcher in the title bar, Window › Workspace and Manage Workspaces list one
