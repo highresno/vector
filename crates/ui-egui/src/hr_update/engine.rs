@@ -5,7 +5,7 @@ use std::io::{BufRead, BufReader, Write as _};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::mpsc::Sender;
 
 use serde::{Deserialize, Serialize};
@@ -371,6 +371,21 @@ fn job(home: &Path, channel: Channel, build_total: usize, cancel: &Arc<AtomicBoo
     let total = build_total.max(1);
     let mut done = 0usize;
     let mut rebuilt = 0usize;
+    // The last parts (the UI crate and the app) can compile for minutes without a message from
+    // cargo: a ticker shows the time spent and keeps the bar creeping, so it never looks stuck.
+    let shared = Arc::new((AtomicUsize::new(0), AtomicUsize::new(0)));
+    let building = Arc::new(AtomicBool::new(true));
+    let ticker = {
+        let (shared, building, tx) = (shared.clone(), building.clone(), tx.clone());
+        std::thread::spawn(move || {
+            let started = std::time::Instant::now();
+            while building.load(Ordering::Relaxed) {
+                std::thread::sleep(std::time::Duration::from_millis(500));
+                let (done, rebuilt) = (shared.0.load(Ordering::Relaxed), shared.1.load(Ordering::Relaxed));
+                let _ = tx.send(JobMsg::Progress(build_progress(done, rebuilt, total, started.elapsed().as_secs())));
+            }
+        })
+    };
     let mut rendered = Vec::<String>::new();
     if let Some(stdout) = child.stdout.take() {
         for line in BufReader::new(stdout).lines().map_while(Result::ok) {
@@ -387,13 +402,8 @@ fn job(home: &Path, channel: Channel, build_total: usize, cancel: &Arc<AtomicBoo
                     if !v["fresh"].as_bool().unwrap_or(false) {
                         rebuilt += 1;
                     }
-                    let pct = 8.0 + 80.0 * (done as f32 / total.max(done) as f32);
-                    let detail = if rebuilt == 0 {
-                        "Checking what changed".to_string()
-                    } else {
-                        format!("{rebuilt} changed {}", if rebuilt == 1 { "part" } else { "parts" })
-                    };
-                    send(BUILD, 2, pct, detail);
+                    shared.0.store(done, Ordering::Relaxed);
+                    shared.1.store(rebuilt, Ordering::Relaxed);
                 }
                 Some("compiler-message") => {
                     if let Some(r) = v["message"]["rendered"].as_str() {
@@ -404,7 +414,10 @@ fn job(home: &Path, channel: Channel, build_total: usize, cancel: &Arc<AtomicBoo
             }
         }
     }
-    let status = child.wait().map_err(|e| JobMsg::Failed(e.to_string()))?;
+    let status = child.wait();
+    building.store(false, Ordering::Relaxed);
+    let _ = ticker.join();
+    let status = status.map_err(|e| JobMsg::Failed(e.to_string()))?;
     let tail = err_thread.join().unwrap_or_default();
     if stop() {
         return Err(JobMsg::Cancelled);
@@ -444,6 +457,21 @@ fn job(home: &Path, channel: Channel, build_total: usize, cancel: &Arc<AtomicBoo
     std::fs::write(staged.join("stage.json"), stage.to_string()).map_err(|e| JobMsg::Failed(e.to_string()))?;
     send(TEST, 3, 98.0, String::new());
     Ok(JobMsg::Ready { commit, message })
+}
+
+/// The Build step's progress: `done` of about `total` parts (the last build's count), `rebuilt` of
+/// them compiled, `secs` since the build started. Past the known parts the bar creeps on towards
+/// 91 % (the last, big parts send nothing until they finish), and the detail says what is going on
+/// and for how long.
+fn build_progress(done: usize, rebuilt: usize, total: usize, secs: u64) -> Progress {
+    let known = 8.0 + 72.0 * (done.min(total) as f32 / total.max(1) as f32);
+    let pct = if done >= total { 80.0 + 11.0 * (1.0 - (-(secs as f32) / 300.0).exp()) } else { known };
+    let what = match (rebuilt, done >= total) {
+        (0, false) => "Checking what changed".to_string(),
+        (_, true) => "Compiling the app".to_string(),
+        (n, false) => format!("{n} changed {}", if n == 1 { "part" } else { "parts" }),
+    };
+    Progress { step: BUILD, index: 2, of: STEPS, percent: pct, detail: format!("{what} · {}:{:02}", secs / 60, secs % 60) }
 }
 
 /// Files a GitHub issue in [`REPO`] (the AI reads them) with `body`; best effort, on its own thread.
