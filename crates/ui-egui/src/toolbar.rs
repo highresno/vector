@@ -411,6 +411,10 @@ impl RailModel {
 
 /// [`rail_view`] over `model`, the rail's own.
 fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, model: &mut RailModel) -> f32 {
+    // fork: Photo's toolbar (UPSTREAM.md › Toolbar like Photo), except while Edit Toolbar or a Learn tutorial uses the rail.
+    if owner == Owner::Tools && !editing(app, &owner) && locate::wanted(&app.ui, &Home::Rail(&owner)).is_none() {
+        return hr_rail::show(app, ui, at);
+    }
     let lang = crate::i18n::current();
     let (source, last_used) = match &owner {
         Owner::Tools => (SlotSource { strip: false, lang, groups: slots(app) }, app.ui.tools_last_used.clone()),
@@ -879,5 +883,6 @@ fn puppet_warp_options(app: &mut VectorcraftApp, ui: &mut Ui) {
 }
 
 pub(crate) mod card;
+mod hr_rail; // fork: UPSTREAM.md › Toolbar like Photo
 #[cfg(test)]
 pub(crate) mod tests;

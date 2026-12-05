@@ -299,6 +299,20 @@ the same commit. Format:
 - On sync: keep the call to `hr_home::home`. If upstream changes how recent files are kept
   (`io::recent_files`, `ui.recent_files`) or opened (`io::open_reporting`), follow it there.
 
+### Toolbar like Photo (since 2026-12-05)
+- What: the Tools panel is drawn like Photo's toolbar: no group captions ("Sel…", "Sha…"),
+  hairlines between the groups instead, Photo's 36 pt buttons with the active tool in the
+  accent's soft fill and edge, a corner triangle on a group with more tools, and the group's
+  tools in a flyout beside it (right-click, hold, or drag off the button). "…" opens Edit
+  Toolbar. Under the tools: the Fill/Stroke proxy, then Draw Mode (cycles) and Screen Mode as
+  two tool buttons. The Color / Gradient / None chips are gone (`,` `.` `/` still work).
+- Why: Magnus found the toolbar looked broken next to Photo's.
+- Files: `crates/ui-egui/src/toolbar/hr_rail.rs` (new), `// fork:` lines in `toolbar.rs` (module,
+  and `show_rail` hands the Tools panel to it). Upstream's craft rail still draws custom
+  toolbars, torn-off groups, and the Tools panel while Edit Toolbar or a Learn tutorial uses it.
+- On sync: if upstream changes `slots`, `shown_tool`, `slot_id` or the tool commands, follow it in
+  `hr_rail.rs`. Removing the fork line in `show_rail` brings upstream's rail back.
+
 ## Log
 
 Newest first.
