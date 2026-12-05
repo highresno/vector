@@ -270,6 +270,10 @@ pub(crate) fn dock_grid(app: &VectorcraftApp, owner: &Owner) -> DockGrid {
         Owner::Strip(parent, first) => strip_tools(app, parent, first).len(),
         _ => groups_of(app, owner).len() + 1,
     };
+    // fork: the Tools panel is Photo's toolbar, 50 points wide, 88 with two columns (UPSTREAM.md › Toolbar like Photo).
+    if matches!(owner, Owner::Tools) && !app.ui.toolbar_compact {
+        return hr_rail::grid();
+    }
     DockGrid::rail(cells).density(rail_density(app, owner))
 }
 

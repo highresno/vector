@@ -307,6 +307,8 @@ pub static ICONS: &[(&str, &[u8])] = &[
     ("hr-wand", include_bytes!("../../../assets/icons/hugeicons/magic-wand-01.svg")),
     ("hr-curvature", include_bytes!("../../../assets/icons/hugeicons/ease-curve-control-points.svg")),
     ("hr-reflect", include_bytes!("../../../assets/icons/hugeicons/flip-horizontal.svg")),
+    ("hr-panel-left", include_bytes!("../../../assets/icons/hugeicons/panel-left.svg")),
+    ("hr-panel-right", include_bytes!("../../../assets/icons/hugeicons/panel-right.svg")),
 ];
 
 /// The Selection arrows' fills, drawn under the outline (`icons::FILLS`).

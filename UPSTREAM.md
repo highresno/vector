@@ -302,18 +302,27 @@ the same commit. Format:
   (`io::recent_files`, `ui.recent_files`) or opened (`io::open_reporting`), follow it there.
 
 ### Toolbar like Photo (since 2026-12-05)
-- What: the Tools panel is drawn like Photo's toolbar: no group captions ("Sel…", "Sha…"),
-  hairlines between the groups instead, Photo's 36 pt buttons with the active tool in the
-  accent's soft fill and edge, a corner triangle on a group with more tools, and the group's
-  tools in a flyout beside it (right-click, hold, or drag off the button). "…" opens Edit
-  Toolbar. Under the tools: the Fill/Stroke proxy, then Draw Mode (cycles) and Screen Mode as
-  two tool buttons. The Color / Gradient / None chips are gone (`,` `.` `/` still work).
-- Why: Magnus found the toolbar looked broken next to Photo's.
+- What: the Tools panel is drawn like Photo's toolbar, to the point: 50 pt wide (88 with two
+  columns), Photo's header row at the top (chevrons switch one or two columns, the panel icon moves
+  the toolbar to the other side) drawn over the dock column's own bar, 36 pt buttons 3 pt apart
+  (2 pt between columns) with 19 pt icons, the active tool in the accent's soft fill and edge, a
+  corner triangle on a group with more tools, Photo's hairlines between groups (4 pt, a line inset
+  8 pt, 4 pt), the group's tools in a flyout beside it (right-click, hold, or drag off). "…" opens
+  Edit Toolbar. Under the tools, as in Photo: square colour chips (21 pt, the back one 12 pt over;
+  Fill in front-left, Stroke as a frame, the active one in front; click makes it active, double
+  click opens the Color Picker), Default Fill and Stroke at the top left and Swap at the top right,
+  then Draw Mode (cycles) and Screen Mode (cycles; right-click or hold lists the modes), and the
+  violet wash at the bottom in dark looks. The Color / Gradient / None chips are gone (`,` `.` `/`
+  still work); dropping a swatch on the chips is not supported (drop it on art or use the panels).
+- Why: Magnus wants the left toolbar to look identical to Photo's.
 - Files: `crates/ui-egui/src/toolbar/hr_rail.rs` (new), `// fork:` lines in `toolbar.rs` (module,
-  and `show_rail` hands the Tools panel to it). Upstream's craft rail still draws custom
-  toolbars, torn-off groups, and the Tools panel while Edit Toolbar or a Learn tutorial uses it.
-- On sync: if upstream changes `slots`, `shown_tool`, `slot_id` or the tool commands, follow it in
-  `hr_rail.rs`. Removing the fork line in `show_rail` brings upstream's rail back.
+  `show_rail` hands the Tools panel to it, `dock_grid` gives it Photo's widths),
+  `icon_huge.rs` + `scripts/fork/hugeicons.py` (`hr-panel-left`/`hr-panel-right`). Upstream's
+  craft rail still draws custom toolbars, torn-off groups, and the Tools panel while Edit Toolbar
+  or a Learn tutorial uses it, and under Window › Toolbars › Compact (upstream widths).
+- On sync: if upstream changes `slots`, `shown_tool`, `slot_id`, the tool commands, the column
+  bar's height (`size.bar.column`, 14) or `window.toolbarColumns`, follow it in `hr_rail.rs`.
+  Removing the fork lines in `show_rail` and `dock_grid` brings upstream's rail back.
 
 ### Tool icon cursors (since 2026-12-05)
 - What: on the canvas every tool shows Photo's pointer: a small modern arrow (light, dark edge)

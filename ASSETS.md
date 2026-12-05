@@ -102,6 +102,8 @@ Generated-in-code art is original and has no file to list. This covers the defau
 | `assets/fonts/OFL-SourceSans3.txt` | (licence text) | upstream project | — |  |
 | `assets/fonts/OFL-SourceSerif4.txt` | (licence text) | upstream project | — |  |
 | `assets/icons/hugeicons/LICENSE-hugeicons.txt` | (licence text) | Hugeicons Free | MIT |  |
+| `assets/icons/hugeicons/panel-left.svg` | Hugeicons | https://hugeicons.com (@hugeicons/core-free-icons, stroke rounded) | MIT (`assets/icons/hugeicons/LICENSE-hugeicons.txt`) | fork: the Tools header's side toggle, as in Photo; stroke set to 1.75 |
+| `assets/icons/hugeicons/panel-right.svg` | Hugeicons | https://hugeicons.com (@hugeicons/core-free-icons, stroke rounded) | MIT (`assets/icons/hugeicons/LICENSE-hugeicons.txt`) | fork: the Tools header's side toggle, as in Photo; stroke set to 1.75 |
 | `assets/icons/hugeicons/add-square.svg` | Hugeicons | https://hugeicons.com (@hugeicons/core-free-icons, stroke rounded) | MIT (`assets/icons/hugeicons/LICENSE-hugeicons.txt`) | fork: replaces an icon of the same role; stroke set to 1.75 |
 | `assets/icons/hugeicons/align-bottom.svg` | Hugeicons | https://hugeicons.com (@hugeicons/core-free-icons, stroke rounded) | MIT (`assets/icons/hugeicons/LICENSE-hugeicons.txt`) | fork: replaces an icon of the same role; stroke set to 1.75 |
 | `assets/icons/hugeicons/align-end-horizontal.svg` | Hugeicons | https://hugeicons.com (@hugeicons/core-free-icons, stroke rounded) | MIT (`assets/icons/hugeicons/LICENSE-hugeicons.txt`) | fork: replaces an icon of the same role; stroke set to 1.75 |

@@ -68,6 +68,7 @@ EXTRA = {
     'hr-star': 'star', 'hr-pencil': 'pencil', 'hr-eraser': 'eraser', 'hr-scissors': 'scissor-01',
     'hr-eyedropper': 'color-picker', 'hr-hand': 'hand', 'hr-zoom': 'zoom-in', 'hr-wand': 'magic-wand-01',
     'hr-curvature': 'ease-curve-control-points', 'hr-reflect': 'flip-horizontal',
+    'hr-panel-left': 'panel-left', 'hr-panel-right': 'panel-right',  # the Tools header's side toggle
 }
 # Fills drawn under an icon (the Selection arrow black, Direct Selection white, as users know them):
 # the Hugeicons shape filled, written as `<name>-fill.svg`.
