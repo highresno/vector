@@ -100,7 +100,7 @@ fn content(app: &mut VectorcraftApp, ui: &mut egui::Ui, recent: &[String], w: f3
 }
 
 /// The app icon as a texture, uploaded once.
-fn brand_texture(ctx: &egui::Context) -> Option<TextureHandle> {
+pub(crate) fn brand_texture(ctx: &egui::Context) -> Option<TextureHandle> {
     let id = Id::unique("hr-home-brand");
     if let Some(t) = ctx.data(|d| d.get_temp::<TextureHandle>(id)) {
         return Some(t);

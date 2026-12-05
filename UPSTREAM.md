@@ -246,6 +246,9 @@ the same commit. Format:
   panels it holds, a check on the active one and an "Edited" mark, then Save Changes to "name",
   Revert to Saved (or Reset Default), Save as New Layout…, Rename… and Delete… (both open Manage
   Workspaces, Vector's dialog for them).
+- Since 2026-12-05 also Photo's measures: the bar is 38 pt high (`size.bar.title` in
+  `theme.rs`), the app mark is a 20 pt square 6 pt before the menus, and there is no Home
+  button; a click on the mark shows Home (`chrome.rs` `leading`; `brand::BRAND_KEY` unused).
 - Why: Magnus wants the same title bar and layout menu as Photo, without the clutter.
 - Files: `crates/ui-egui/src/hr_layout_switcher.rs` (new, from Photo's
   `panels/hr_layout_switcher.rs`), `// fork:` lines in `chrome.rs` (`trailing` filters Discord

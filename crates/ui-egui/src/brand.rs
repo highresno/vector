@@ -10,6 +10,7 @@ use egui::{Color32, ColorImage};
 const ICON_PNG: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.vectorcraft.png");
 
 /// The key a `Picture` stores the brand mark's texture under.
+#[allow(dead_code)] // fork: the title bar paints the mark itself (UPSTREAM.md › Title bar like Photo)
 pub(crate) const BRAND_KEY: u64 = 0x5643_4252_414e_4421;
 
 /// The icon's pixels (one transparent pixel if it couldn't be decoded, which a test rules out).

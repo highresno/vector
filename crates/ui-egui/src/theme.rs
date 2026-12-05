@@ -194,6 +194,7 @@ const SIZES: &[u8] = br#"{
         "size.rail.width": 38,
         "size.dock.column": 310,
         "size.bar.column": 14,
+        "size.bar.title": 38,
         "size.panel_header": 33,
         "size.bar.tab": 35,
         "size.bar.tab_large": 44,

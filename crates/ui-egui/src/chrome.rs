@@ -5,11 +5,9 @@ use std::cell::RefCell;
 
 use craft::behavior::IconId;
 use craft::menu::MenuBarUi;
-use craft::ui::buttons::{Button, IconButton, ToggleButton};
-use craft::ui::contract::{Bind, BodyCx, Gap, Props, Show, ShowContainer};
-use craft::ui::display::Picture;
+use craft::ui::buttons::{Button, IconButton};
+use craft::ui::contract::{BodyCx, Gap, Props, Show, ShowContainer};
 use craft::ui::layout_components::Row;
-use craft::ui::primitives::IconSpec;
 use craft::ui::runtime::windows::{WindowAction, WindowHost};
 use craft::ui::shell::{Frame, Title, TitleBar};
 use craft::ui::style::{SurfaceKind, Variant};
@@ -17,7 +15,7 @@ use egui::Ui;
 use serde_json::json;
 
 use crate::state::{ROTATE_VIEW_ANGLES, zoom_label};
-use crate::{VectorcraftApp, brand, menus};
+use crate::{VectorcraftApp, menus};
 
 mod control_bar;
 mod hints;
@@ -98,16 +96,18 @@ impl Trailing {
 
 /// The start of the bar: the brand mark (the OS draws its own icon in a native frame), Home and the menus.
 fn leading(ui: &mut Ui, app: &mut VectorcraftApp) {
+    // fork: Photo's title bar: the 20-point app mark, 6 points before the menus, and no Home button; a click on
+    // the mark shows Home (UPSTREAM.md › Title bar like Photo).
     if !matches!(WindowHost::of(ui.ctx()).frame(), Frame::Native) {
-        let image = || (*brand::image()).clone();
-        Picture::new(crate::os_window::name() /* fork: app name */, brand::BRAND_KEY, &image).show(ui);
-    }
-    let mut home = menus::home_showing(app);
-    let before = home;
-    // The title bar's Home has no rule after it, as an options bar's `BarHome` does.
-    ToggleButton::new(tl!("Home"), Bind::bound(&mut home)).icon(IconSpec::svg(IconId::new("home"))).icon_only().show(ui);
-    if home != before {
-        app.run("app.home", json!({})).ok();
+        let (mark, resp) = ui.allocate_exact_size(egui::vec2(20.0, 20.0), egui::Sense::click());
+        if let Some(tex) = crate::canvas::brand_texture(ui.ctx()) {
+            ui.painter().image(tex.id(), mark, egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)), egui::Color32::WHITE);
+        }
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tl!("Home")));
+        if resp.on_hover_text(tl!("Home")).clicked() && !menus::home_showing(app) {
+            app.run("app.home", json!({})).ok();
+        }
+        ui.add_space(6.0);
     }
     // With the macOS menu bar the menus are at the top of the screen instead.
     if app.services.native_menu.is_none() && MenuBarUi::new(&app.menus.laid).show(ui).opened {

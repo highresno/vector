@@ -34,6 +34,7 @@ mod guides;
 #[allow(dead_code)] // fork: upstream's Home, replaced by hr_home (UPSTREAM.md › Home like Photo)
 mod home;
 mod hr_home; // fork: UPSTREAM.md › Home like Photo
+pub(crate) use hr_home::brand_texture; // fork: the title bar's mark (UPSTREAM.md › Title bar like Photo)
 pub(crate) mod marks;
 mod outline;
 mod overlays;
