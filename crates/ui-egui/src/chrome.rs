@@ -21,6 +21,7 @@ use crate::{VectorcraftApp, brand, menus};
 
 mod control_bar;
 mod hints;
+mod hr_canvas_info; // fork: UPSTREAM.md › Canvas info floats, no bottom bars
 mod status_bar;
 mod tabs;
 
@@ -32,6 +33,7 @@ pub(crate) use control_bar::{control_bar_place, rank, set_control_bar_place};
 use hints::hint_segments;
 pub(crate) use hints::tool_hint;
 pub use hints::{HINT_SLOT, hint_bar, hint_strings};
+pub(crate) use hr_canvas_info::{REPLACES_BARS, show as canvas_info}; // fork
 pub use status_bar::{StatusBarShow, deserialize_status_bar_show, set_status_bar_show, status_bar};
 #[cfg(test)]
 use status_bar::{color_profile_name, date_time_label};

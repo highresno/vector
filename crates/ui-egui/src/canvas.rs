@@ -135,6 +135,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
         return;
     };
     show_document(app, ui, win, BodyKind::Live);
+    crate::chrome::canvas_info(app, ui, full); // fork: UPSTREAM.md › Canvas info floats, no bottom bars
 }
 
 /// What the body of one pass hands back to the host.

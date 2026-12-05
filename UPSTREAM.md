@@ -250,6 +250,23 @@ the same commit. Format:
   our switcher in. The pictures read craft-libs' dock `Layout`/`Node`; if those change shape,
   adapt `node` (a `_` arm draws a plain panel).
 
+### Canvas info floats, no bottom bars (since 2026-12-05)
+- What: the status bar row and the tool hint row at the bottom of the window are gone, like
+  Photo. The zoom % floats in a small pill at the canvas's bottom-left; while the pointer is over
+  it (and for 2 s after a new status message) it also shows the artboard's name and size, the
+  status message and background work. Drag or type in the zoom to change it. Fit Artboard in
+  Window is a single floating icon at the bottom-right. Window › Status Bar still shows or hides
+  them. Upstream's status bar readouts (rotation, artboard navigator, X/Y, render times, snapping
+  toggles) and the tool hints are not shown; the commands stay in the menus.
+- Why: Magnus found the two bottom rows took far too much room and wants the canvas to fill the
+  window, as in Photo.
+- Files: `crates/ui-egui/src/chrome/hr_canvas_info.rs` (new, from Photo's
+  `canvas/canvas_overlay.rs`; `REPLACES_BARS`), `// fork:` lines in `chrome.rs` (module),
+  `chrome/status_bar.rs` (`busy_labels` readable by it), `canvas.rs` (draws it after the
+  document), `app.rs` (the `status` and hint `bottom` slots hidden).
+- On sync: keep both rows hidden. If upstream adds status bar content that matters, add it to the
+  pill. `REPLACES_BARS = false` brings the rows back.
+
 ## Log
 
 Newest first.

@@ -693,14 +693,15 @@ impl VectorcraftApp {
             )
             .options_place(Bind::bound(&mut control_bar_place))
             .status(
-                self.ui.status_bar,
+                // fork: the status bar's contents float over the canvas (`chrome::hr_canvas_info`).
+                self.ui.status_bar && !chrome::REPLACES_BARS,
                 |_| None,
                 |ui, _cx, app: &mut VectorcraftApp| {
                     chrome::status_bar(app, ui);
                 },
             )
             .bottom(
-                Slot::new(chrome::HINT_SLOT).visible(self.ui.help_bar),
+                Slot::new(chrome::HINT_SLOT).visible(self.ui.help_bar && !chrome::REPLACES_BARS), // fork: no hint row, like Photo
                 |_| None,
                 |ui, _cx, app: &mut VectorcraftApp| {
                     chrome::hint_bar(app, ui);

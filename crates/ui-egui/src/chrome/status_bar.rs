@@ -533,7 +533,8 @@ mod tests {
 
 /// What the bar shows as work in progress: the running script, then background jobs, opens and places. The first
 /// names the progress; the rest are counted.
-fn busy_labels(app: &VectorcraftApp) -> Vec<&str> {
+// fork: also read by the floating canvas info (`hr_canvas_info`).
+pub(super) fn busy_labels(app: &VectorcraftApp) -> Vec<&str> {
     app.session
         .script_running()
         .then_some("Running a script")
