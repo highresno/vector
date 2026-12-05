@@ -19,7 +19,8 @@ const FIRST: f32 = 50.0;
 const BOX: f32 = 36.0;
 const GAP_X: f32 = 2.0;
 const GAP_Y: f32 = 3.0;
-/// The dock column's own bar (`size.bar.column`), which the header row is drawn over.
+/// The dock column's own bar (`size.bar.column`), which the header row is drawn over: the room
+/// over the rail when the dock area's top is not known yet.
 const BAR: f32 = 14.0;
 /// From the column's top: Photo's 8-point margin, its 14-point header row, and 4 points under it.
 const HEADER_TOP: f32 = 8.0;
@@ -74,18 +75,27 @@ fn docked(app: &VectorcraftApp) -> bool {
     crate::panel_docking::column_of(crate::panel_docking::layout_of(&app.ui), super::TOOLS).is_some_and(|(slot, _)| slot.is_some())
 }
 
-/// Room above the first tool, under the rail's top (the column bar's bottom when docked).
-fn top_room(app: &VectorcraftApp) -> f32 {
-    if docked(app) { TOOLS_TOP - BAR } else { 6.0 }
+fn above_id() -> Id {
+    Id::unique("hr-rail-above")
+}
+
+/// Room above the first tool, under the rail's top: Photo's 26 points from the column's top when
+/// docked (the column's bar and anything else craft puts over the rail are covered).
+fn top_room(app: &VectorcraftApp, ctx: &egui::Context) -> f32 {
+    if !docked(app) {
+        return 6.0;
+    }
+    let above = ctx.data(|d| d.get_temp::<f32>(above_id())).unwrap_or(BAR);
+    (TOOLS_TOP - above).max(4.0)
 }
 
 /// The height of the tool part (groups and the "…" button) at `width`.
-fn tools_height(app: &VectorcraftApp, width: f32) -> f32 {
+fn tools_height(app: &VectorcraftApp, ctx: &egui::Context, width: f32) -> f32 {
     let (cols, b) = (columns(width), button_side(width));
     let rows: Vec<usize> = groups(app).iter().map(|g| g.len().div_ceil(cols)).collect();
     let n: usize = rows.iter().sum::<usize>() + 1;
     let seps = rows.len().saturating_sub(1) as f32;
-    top_room(app) + n as f32 * b + (n as f32 - 1.0) * GAP_Y + seps * (4.0 + 1.0 + GAP_Y + 4.0 + GAP_Y)
+    top_room(app, ctx) + n as f32 * b + (n as f32 - 1.0) * GAP_Y + seps * (4.0 + 1.0 + GAP_Y + 4.0 + GAP_Y)
 }
 
 /// The foot under the tools: Photo's 14 points, the chips, 8 points, the two buttons, 8 points.
@@ -99,7 +109,7 @@ fn footer_height(width: f32) -> f32 {
 pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, at: craft::ui::docking::GroupAt) -> f32 {
     use craft::ui::docking::GroupAt;
     let rect = match at {
-        GroupAt::Measure(width) => return tools_height(app, width) + footer_height(width),
+        GroupAt::Measure(width) => return tools_height(app, ui.ctx(), width) + footer_height(width),
         GroupAt::Show(rect) => rect,
     };
     let t = Tokens::get(ui.ctx());
@@ -109,7 +119,14 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, at: craft::ui::docking
     let left = (rect.center().x - block_w / 2.0).round();
     let right_side = rect.center().x > ui.ctx().content_rect().center().x;
     if docked(app) {
-        header(app, ui, &t, rect, left, b, cols == 2, right_side);
+        // The column starts at the dock area's top; everything craft draws between it and the rail goes under Photo's header.
+        let column_top = crate::panel_docking::area_top(app).filter(|top| *top <= rect.top() - 1.0).unwrap_or(rect.top() - BAR);
+        let above = rect.top() - column_top;
+        if ui.ctx().data(|d| d.get_temp::<f32>(above_id())) != Some(above) {
+            ui.ctx().data_mut(|d| d.insert_temp(above_id(), above));
+            ui.ctx().request_repaint();
+        }
+        header(app, ui, &t, rect, column_top, left, b, cols == 2, right_side);
     }
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect).layout(egui::Layout::top_down(egui::Align::Min)));
     child.set_clip_rect(rect.intersect(ui.clip_rect()));
@@ -118,7 +135,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, at: craft::ui::docking
     let tools_room = (rect.height() - footer_height(width)).max(b);
     let flyout_id = Id::unique("hr-rail-flyout");
     let groups = groups(app);
-    let top = top_room(app);
+    let top = top_room(app, ui.ctx());
     egui::ScrollArea::vertical().id_salt("hr-rail-tools").max_height(tools_room).min_scrolled_height(0.0).auto_shrink([false, true]).show(
         &mut child,
         |ui| {
@@ -164,8 +181,8 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, at: craft::ui::docking
 /// Photo's header row over the column's bar: the chevrons switch one or two columns, the panel
 /// icon moves the toolbar to the other side of the window.
 #[allow(clippy::too_many_arguments)]
-fn header(app: &mut VectorcraftApp, ui: &mut Ui, t: &Tokens, rect: Rect, left: f32, b: f32, double: bool, right_side: bool) {
-    let bar = Rect::from_x_y_ranges(rect.x_range(), (rect.top() - BAR)..=rect.top());
+fn header(app: &mut VectorcraftApp, ui: &mut Ui, t: &Tokens, rect: Rect, column_top: f32, left: f32, b: f32, double: bool, right_side: bool) {
+    let bar = Rect::from_x_y_ranges(rect.x_range(), column_top..=rect.top());
     let row = Rect::from_min_size(pos2(left, bar.top() + HEADER_TOP), vec2(b, 14.0));
     let mut hdr = ui.new_child(egui::UiBuilder::new().max_rect(bar.union(row)));
     hdr.set_clip_rect(bar.union(row).intersect(ui.ctx().content_rect()));

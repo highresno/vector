@@ -1089,6 +1089,11 @@ fn result(app: &VectorcraftApp, closed: Vec<String>) -> Value {
 /// Where a command floats a panel, group or column it gives no rect: inside the dock area as last
 /// drawn, else inside [`HEADLESS_AREA`]. Each Window-menu panel floats at its [`floating_size`],
 /// also one the area never drew; a tool rail floats at the theme's float size.
+/// fork: the top of the dock area as it was last drawn, where the Tools column starts (UPSTREAM.md › Toolbar like Photo).
+pub(crate) fn area_top(app: &VectorcraftApp) -> Option<f32> {
+    app.dock_rt.space.as_ref().map(|space| space.area.top())
+}
+
 fn command_space(app: &VectorcraftApp) -> FloatSpace<String> {
     let space = match &app.dock_rt.space {
         Some(space) => space.clone(),
@@ -1401,7 +1406,8 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut egui::Ui, keeps_tools: boo
                 .panel_menu_icon(IconId::new("menu"))
                 .floating_rounded_body(true)
                 .tab_look(PanelTabLook::Block)
-                .column_cards(ColumnCards::Stepped)
+                // fork: the Tools column stands flush with the window edge, as Photo's toolbar does (UPSTREAM.md › Toolbar like Photo).
+                .column_cards(ColumnCards::None)
                 .flush_docks(true),
         )
         .hide(hide)

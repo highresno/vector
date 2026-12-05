@@ -316,7 +316,10 @@ the same commit. Format:
   still work); dropping a swatch on the chips is not supported (drop it on art or use the panels).
 - Why: Magnus wants the left toolbar to look identical to Photo's.
 - Files: `crates/ui-egui/src/toolbar/hr_rail.rs` (new), `// fork:` lines in `toolbar.rs` (module,
-  `show_rail` hands the Tools panel to it, `dock_grid` gives it Photo's widths),
+  `show_rail` hands the Tools panel to it, `dock_grid` gives it Photo's widths), `panel_docking.rs`
+  (`ColumnCards::None` so the column stands flush with the window edge instead of as a floating
+  card; `area_top`, which tells the rail where the column starts so Photo's header covers the dock
+  column's « bar and grip),
   `icon_huge.rs` + `scripts/fork/hugeicons.py` (`hr-panel-left`/`hr-panel-right`). Upstream's
   craft rail still draws custom toolbars, torn-off groups, and the Tools panel while Edit Toolbar
   or a Learn tutorial uses it, and under Window › Toolbars › Compact (upstream widths).
