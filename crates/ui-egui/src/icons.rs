@@ -2,15 +2,17 @@
 
 use craft::ui::primitives::{AppIcons, icon_names};
 
-use crate::icon_data::DC_ARROW_FILL;
+use crate::icon_huge::{DC_DIRECT_FILL, DC_SELECTION_FILL};
 
 /// The fills of the Selection and Direct Selection arrows: black and white whatever the theme, as users
 /// know them, under an outline in the theme's colour.
-const FILLS: &[(&str, &[u8], [u8; 4])] = &[("dc-selection", DC_ARROW_FILL, [0, 0, 0, 255]), ("dc-direct", DC_ARROW_FILL, [255, 255, 255, 255])];
+/// fork: the Hugeicons arrows' own shapes (UPSTREAM.md › Hugeicons).
+const FILLS: &[(&str, &[u8], [u8; 4])] = &[("dc-selection", DC_SELECTION_FILL, [0, 0, 0, 255]), ("dc-direct", DC_DIRECT_FILL, [255, 255, 255, 255])];
 
 /// The app's icons, for `register_app_icons`.
-/// fork: Tabler glyphs in place of the Lucide ones, same names (UPSTREAM.md › Tabler icons).
-pub static APP_ICONS: AppIcons = AppIcons::new("vectorcraft", Some(1.6), crate::icon_tabler::ICONS).with_fills(FILLS);
+/// fork: Hugeicons glyphs (then Tabler, then upstream's), same names, drawn with Photo's 1.75 stroke
+/// (UPSTREAM.md › Hugeicons).
+pub static APP_ICONS: AppIcons = AppIcons::new("vectorcraft", Some(1.75), crate::icon_huge::ICONS).with_fills(FILLS);
 
 /// Map tool-catalogue icon names to the names of icons that resolve.
 pub fn tool_icon(name: &str) -> &'static str {
@@ -18,7 +20,7 @@ pub fn tool_icon(name: &str) -> &'static str {
         "tool-selection" => "dc-selection",
         "tool-direct" => "dc-direct",
         "tool-group-select" => "dc-group-select",
-        "tool-magic-wand" => "wand_sparkles",
+        "tool-magic-wand" => "hr-wand", // fork: Hugeicons
         "tool-lasso" => "dc-lasso",
         "tool-lasso-enclosing" => "dc-lasso-enclosing",
         "tool-pen" => "pen-tool",
@@ -26,7 +28,7 @@ pub fn tool_icon(name: &str) -> &'static str {
         "tool-pen-delete" => "pen-tool-delete",
         "tool-anchor" => "dc-anchor",
         "tool-quick-pen" => "dc-quick-pen",
-        "tool-curvature" => "spline",
+        "tool-curvature" => "hr-curvature", // fork: Hugeicons
         "tool-type" => "dc-type",
         "tool-type-area" => "dc-type-area",
         "tool-type-path" => "dc-type-path",
@@ -46,23 +48,23 @@ pub fn tool_icon(name: &str) -> &'static str {
         "tool-circle" => "dc-circle-points",
         "tool-curvature-circle" => "dc-curvature-circle",
         "tool-polygon" => "dc-polygon",
-        "tool-star" => "star",
+        "tool-star" => "hr-star", // fork: Hugeicons
         "tool-flare" => "dc-flare",
         "tool-brush" => "paintbrush",
         "tool-blob-brush" => "dc-blob-brush",
         "tool-shaper" => "dc-shaper",
-        "tool-pencil" => "pencil",
+        "tool-pencil" => "hr-pencil", // fork: Hugeicons
         "tool-smooth" => "dc-smooth",
         "tool-path-eraser" => "dc-path-eraser",
         "tool-join" => "dc-join",
-        "tool-eraser" => "eraser",
-        "tool-scissors" => "scissors",
+        "tool-eraser" => "hr-eraser",     // fork: Hugeicons
+        "tool-scissors" => "hr-scissors", // fork: Hugeicons
         "tool-knife" => "dc-knife",
         "tool-mirror-cut" => "dc-mirror-cut",
         "tool-line-cut" => "dc-line-cut",
         "tool-rect-cut" => "dc-rect-cut",
         "tool-rotate" => "dc-rotate",
-        "tool-reflect" => "flip-horizontal-2",
+        "tool-reflect" => "hr-reflect", // fork: Hugeicons
         "tool-scale" => "dc-scale",
         "tool-shear" => "dc-shear",
         "tool-reshape" => "dc-reshape",
@@ -84,7 +86,7 @@ pub fn tool_icon(name: &str) -> &'static str {
         "tool-perspective-select" => "dc-perspective-select",
         "tool-mesh" => "dc-mesh",
         "tool-gradient" => "dc-gradient",
-        "tool-eyedropper" => "eyedropper",
+        "tool-eyedropper" => "hr-eyedropper", // fork: Hugeicons
         "tool-measure" => "dc-measure",
         "tool-dimension" => "dc-dimension",
         "tool-contour" => "dc-contour",
@@ -110,10 +112,10 @@ pub fn tool_icon(name: &str) -> &'static str {
         "tool-artboard" => "dc-artboard",
         "tool-slice" => "dc-slice",
         "tool-slice-select" => "dc-slice-select",
-        "tool-hand" => "hand",
+        "tool-hand" => "hr-hand", // fork: Hugeicons
         "tool-rotate-view" => "dc-rotate-view",
         "tool-print-tiling" => "dc-print-tiling",
-        "tool-zoom" => "zoom_in",
+        "tool-zoom" => "hr-zoom", // fork: Hugeicons
         // A name that is already an icon maps to itself, as the `'static` name of the set that has it.
         other => icon_names().iter().copied().chain(APP_ICONS.icons.iter().map(|(n, _)| *n)).find(|n| *n == other).unwrap_or("rect_dashed"),
     }

@@ -127,22 +127,29 @@ the same commit. Format:
 - On sync: if upstream gives Ctrl+Space another meaning or changes the momentary view tools, check
   that a tap still searches and a hold still zooms; ask Magnus only if the meaning changed.
 
-### Tabler icons (since 2026-12-04)
-- What: the app's own icon set draws Tabler Icons (MIT) instead of upstream's Lucide icons where
-  Tabler has a match: 67 of 293 (align and distribute, path ops, undo/redo, rotate and flip,
-  eyedropper, bucket, brush, trash, type and more). VectorCraft's own Illustrator-style `dc-*`
-  glyphs (214) stay, and so do the pen family, `spline-pointer`, group/ungroup, combine and shapes,
-  as Photo keeps its pen family. Call sites keep upstream's names: `icon_tabler::ICONS` is the same
-  list as `icon_data::ICONS` with Tabler files swapped in. Icons from craft-libs' built-in catalog
-  (home, search, chevrons and other framework controls) can't be overridden from here and stay
-  Lucide.
-- Why: Tabler is Magnus's standard in his other apps (Photo uses it too).
-- Files: `crates/ui-egui/src/icon_tabler.rs` (generated), `assets/icons/tabler/` (SVGs and
-  licence), `scripts/fork/tabler_icons.py` (the name map; rerun to regenerate), `// fork:` lines in
-  `icons.rs` (`APP_ICONS`) and `lib.rs`, rows in `ASSETS.md`.
-- On sync: rerun the script (it reads `icon_data.rs`), so icons upstream adds are listed. An icon
-  upstream adds keeps its Lucide look until it gets a line in the script's `RENAME` map or has a
-  Tabler twin of the same name.
+### Hugeicons (since 2026-12-05)
+- What: the app draws Hugeicons Free (stroke rounded, MIT), like Photo: 165 of the 293 icons in
+  its own set, including most tools (Selection and Direct Selection arrows, lasso, type, shapes,
+  pen family, knife, rotate, scale, shear, graphs, artboard, slice, measure), pathfinder, align and
+  distribute, paragraph alignment and the general icons. Ten tools whose upstream icon is a
+  craft-libs catalog icon (star, pencil, eraser, scissors, eyedropper, hand, zoom, magic wand,
+  curvature, reflect) get Hugeicons through `hr-*` names in `icons::tool_icon`, since the catalog
+  is drawn first and can't be replaced. VectorCraft's own glyphs with no good Hugeicons twin
+  (width, warp and liquify tools, symbol tools, gradients, mesh, caps and joins, stroke align,
+  rectangle, line...) keep their Tabler or upstream SVG. Every icon is drawn with Photo's 1.75
+  stroke (was 1.6). The Selection arrows keep their black and white fills, cut from the Hugeicons
+  arrow shapes. Framework controls from craft-libs' catalog (chevrons, close, search) stay Lucide.
+  Replaced the Tabler swap of 2026-12-04, which now is the fallback layer.
+- Why: Magnus wants the same icon pack as Photo, which is the reference for his app family.
+- Files: `crates/ui-egui/src/icon_huge.rs` (generated: the full icon table and the arrow fills),
+  `assets/icons/hugeicons/` (SVGs and licence), `scripts/fork/hugeicons.py` (the name map; rerun
+  with the npm package to regenerate), `// fork:` lines in `icons.rs` (`APP_ICONS`, `FILLS`,
+  `tool_icon`) and `lib.rs`, rows in `ASSETS.md`. `icon_tabler.rs` and `assets/icons/tabler/` stay
+  as the fallback the script reads; `icon_tabler.rs` is no longer compiled.
+- On sync: run `scripts/fork/tabler_icons.py` then `scripts/fork/hugeicons.py`, so icons upstream
+  adds are listed. A new `dc-*` icon keeps its own glyph until it gets a line in the script's
+  `RENAME` map; a new Lucide name takes its Hugeicons twin of the same name if one exists. If
+  upstream changes a tool's icon name in `tool_icon`, keep our `hr-*` line or drop it.
 
 ### Dark interface only (since 2026-12-04)
 - What: the interface is always dark, in the Modern scheme. Preferences › User Interface offers
