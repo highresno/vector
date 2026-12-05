@@ -20,6 +20,9 @@ for the storytold project, not for this repository. Here:
 - Keep `experimental` linear: rebase on `origin/experimental` before pushing (`git pull
   --rebase`), never merge it into your branch, so no merge commits reach the history. (The
   popover hides merge commits and `[skip ci]`-style tags anyway.)
+- Keep small changes out of `crates/engine` when you can (store a fork-only setting on the UI
+  side): a change there makes Magnus's PC recompile the engine and ~40 crates after it, which
+  takes many minutes, while a change in `crates/ui-egui` alone rebuilds one crate and the app.
 - Never build the whole app in the cloud. At most a quick check of what changed (`cargo check -p
   <crate>`), then push to `experimental`; Magnus's PC builds it through the update button.
 - Never run failure or crash tests in Magnus's real app folder (`%LOCALAPPDATA%\VectorCraftHR`) or
