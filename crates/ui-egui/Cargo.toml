@@ -20,6 +20,8 @@ bundled-fonts = ["vectorcraft-engine/bundled-fonts"]
 interface-fonts = []
 
 [dependencies]
+# fork: rasterises the tool pointer bitmaps (UPSTREAM.md › Tool icon cursors).
+egui_extras = { workspace = true }
 craft = { workspace = true, features = [
     "ui",
     "automation",

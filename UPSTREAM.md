@@ -313,6 +313,22 @@ the same commit. Format:
 - On sync: if upstream changes `slots`, `shown_tool`, `slot_id` or the tool commands, follow it in
   `hr_rail.rs`. Removing the fork line in `show_rail` brings upstream's rail back.
 
+### Tool icon cursors (since 2026-12-05)
+- What: on the canvas every tool shows Photo's pointer: a small modern arrow (light, dark edge)
+  with the tool's toolbar icon in a white box below and to the right; the click lands on the
+  arrow's tip. General › "Crosshair Pointer with Tool Icon" (and Use Precise Cursors / Caps
+  Lock) swaps the arrow for a small crosshair. It is one OS cursor bitmap, so it follows the
+  hardware pointer with no lag. Pointers that carry meaning keep upstream's: Pen +/−/close/
+  continue, copy and move badges, resize/rotate/shear, type I-beams, hand, zoom, eyedropper,
+  eraser and blob brush circles, and the marked pencil/blend/shape builder pointers.
+- Why: Magnus wants the same cursor method as Photo, which feels much smoother.
+- Files: `crates/ui-egui/src/hr_cursor.rs` (new, from Photo's `canvas/tool_cursor/hr_icon.rs`),
+  `// fork:` lines in `lib.rs` (module), `canvas/tool_adapter.rs` (`cursor` asks it first),
+  `crates/ui-egui/Cargo.toml` (`egui_extras` as a normal dependency, already in the lock), the
+  pref `crosshairToolPointer` (`prefs.rs`, `cmd/prefscmds.rs`, `prefs_dialog/descriptions.rs`).
+- On sync: if upstream adds cursors, decide in `plain` whether they get the box. If upstream
+  starts using `CursorIcon::Cell`, pick another marker.
+
 ## Log
 
 Newest first.

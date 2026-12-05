@@ -580,7 +580,12 @@ impl CanvasTool for SessionTool<'_> {
             self.ctx.request_repaint_after_secs(secs as f32);
         }
         // PLAN: assumed the engine's own precise step is dropped (canvas-w25); the canvas's Caps Lock/preference state arrives as `cx.precise()`.
-        tool_cursor(if cx.precise() { c.precise() } else { c })
+        let c = if cx.precise() { c.precise() } else { c };
+        // fork: Photo's arrow with the tool's icon box, as one OS bitmap (UPSTREAM.md › Tool icon cursors).
+        if let Some(boxed) = crate::hr_cursor::boxed(&self.ctx, id, c, cx.precise() || app.session.prefs.crosshair_tool_pointer) {
+            return boxed;
+        }
+        tool_cursor(c)
     }
 
     fn takes_every_move(&self) -> bool {

@@ -236,6 +236,9 @@ pub struct Prefs {
     /// fork: User Interface › UI Brightness, 1 (darker) to 10 (mid-dark grey), Photo's one dark
     /// theme (UPSTREAM.md › Photo's theme and brightness slider).
     pub ui_brightness_level: u32,
+    /// fork: General › Crosshair Pointer with Tool Icon: the canvas pointer is a small crosshair
+    /// instead of the arrow, still with the tool's icon box (UPSTREAM.md › Tool icon cursors).
+    pub crosshair_tool_pointer: bool,
     /// User Interface › Accent Color: the colour of what is on, chosen or focused.
     pub ui_accent: String,
     /// User Interface › Color Scheme: "modern" (with the accent above) or "classic" (neutral
@@ -600,6 +603,7 @@ impl Default for Prefs {
             scratch_secondary: s("None"),
             ui_brightness: s("mediumDark"),
             ui_brightness_level: 5, // fork
+            crosshair_tool_pointer: false, // fork
             ui_accent: s("coral"),
             ui_color_scheme: s("modern"),
             canvas_color: s("matchUi"),

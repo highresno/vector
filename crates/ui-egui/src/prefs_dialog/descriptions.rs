@@ -14,6 +14,7 @@ pub(crate) const DESCRIPTIONS: &[(&str, &str)] = &[
         "How far right and down Paste moves the copy when it is given no position, as from a script; Paste in the app centers it in the view.",
     ),
     ("disableAutoAddDelete", "Stops the Pen tool from deleting the anchor you click on a selected path, or adding one where you click its segment."),
+    ("crosshairToolPointer", "The canvas pointer is a small crosshair instead of an arrow, with the tool's icon in a box beside it."), // fork
     ("usePreciseCursors", "Drawing tools show a crosshair pointer instead of their icon; Caps Lock does the same while it is on."),
     ("showToolTips", "Shows a tip when the pointer rests on a button or field that has one."),
     ("showToolCards", "Shows a card with what a toolbar tool does and what its keys do instead of its tip; it needs Show Tool Tips."),

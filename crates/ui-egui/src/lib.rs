@@ -96,6 +96,7 @@ pub mod unsaved;
 pub mod updates_ui;
 // fork: Magnus's standard update system (FORK.md).
 mod hr_alt_wheel; // fork: UPSTREAM.md › Alt+wheel leaves the menu bar alone
+mod hr_cursor; // fork: UPSTREAM.md › Tool icon cursors
 mod hr_layout_switcher; // fork: UPSTREAM.md › Title bar like Photo
 pub(crate) mod hr_look; // fork: UPSTREAM.md › Photo's theme and brightness slider
 mod hr_new_doc; // fork: UPSTREAM.md › New Document like Photo
