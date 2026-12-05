@@ -400,11 +400,23 @@ pub(super) fn footer_pick(tree: &DocLayers, index: usize, mods: Mods) -> Option<
         NEW_SUBLAYER => match (mods.alt, mods.cmd) {
             (true, true) => ("layer.newSublayer", json!({"bottom": true})),
             (true, false) => ("ui.newLayer", json!({"sublayer": true})),
-            // fork: like Photo's New Group, the folder takes the highlighted rows or the selected art
+            // fork: like Photo's New Group, the folder collects the highlighted rows, else the layers that hold
+            // the selected art, at their own level; with neither it is a new layer at the top level
             // (UPSTREAM.md › Folders in Layers).
-            (false, false) if !listed_highlighted_rows(tree.state()).is_empty() || tree.state().selection.has_objects_or_guides() => {
-                ("layer.collectInNew", json!({}))
+            (false, false) if !listed_highlighted_rows(tree.state()).is_empty() => ("layer.collectInNew", json!({})),
+            (false, false) if tree.state().selection.has_objects_or_guides() => {
+                let st = tree.state();
+                let mut ids: Vec<u64> = Vec::new();
+                for id in &st.selection.objects {
+                    if let Some(layer) = st.doc.layer_of(*id)
+                        && !ids.contains(&layer.0)
+                    {
+                        ids.push(layer.0);
+                    }
+                }
+                ("layer.collectInNew", json!({ "ids": ids }))
             }
+            (false, false) => ("layer.new", json!({})),
             _ => ("layer.newSublayer", json!({})),
         },
         MASK => ("layer.clippingMask.toggle", json!({})),

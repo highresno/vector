@@ -344,12 +344,12 @@ the same commit. Format:
   starts using `CursorIcon::Cell`, pick another marker.
 
 ### Folders in Layers (since 2026-12-05)
-- What: sublayers are folders, as in Photo: they show a folder icon instead of a thumbnail, and
-  the footer's former "Create New Sublayer" (+) is "Create New Folder" with a folder-plus icon.
-  A click puts the highlighted rows, or the selected art, into a new folder (`layer.collectInNew`);
-  with nothing highlighted or selected it makes an empty folder in the current layer
-  (`layer.newSublayer`). Alt and Ctrl/Cmd+Alt keep upstream's options. Rows drag in and out of
-  folders as before; the arrow opens and closes them.
+- What: layers that hold other layers are folders, as in Photo: they show a folder icon instead of
+  a thumbnail; layers of art keep their thumbnails. The footer's former "Create New Sublayer" (+)
+  is "Create New Folder" with a folder-plus icon. A click collects the highlighted rows, else the
+  layers that hold the selected art, into a new folder at their own level (`layer.collectInNew`);
+  with nothing highlighted or selected it makes a new top-level layer (`layer.new`). Alt and
+  Ctrl/Cmd+Alt keep upstream's sublayer options. Rows drag in and out of folders as before.
 - Why: Magnus wants to make folders in Layers like in Photo; upstream's sublayer button and
   thumbnails didn't read as folders.
 - Files: `// fork:` lines in `crates/ui-egui/src/panels/layers/controls.rs` (`footer_pick`,

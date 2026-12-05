@@ -416,8 +416,9 @@ impl LayerRows {
             LabelUnderline::None
         };
         info.thumbnail = self.opts.thumb(n);
-        // fork: a sublayer is a folder, as in Photo (UPSTREAM.md › Folders in Layers).
-        if n.is_layer() && !self.doc.layers.iter().any(|l| l.id == n.id) {
+        // fork: a layer that holds other layers is a folder, as in Photo; a layer of art keeps its thumbnail
+        // (UPSTREAM.md › Folders in Layers).
+        if n.is_layer() && n.children().is_some_and(|c| c.iter().any(|k| k.is_layer())) {
             info.icon = Some(IconId::new("folder"));
             info.thumbnail = false;
         }
