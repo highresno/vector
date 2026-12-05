@@ -129,7 +129,8 @@ impl Hr {
             }
         };
         // The update job builds with `VECTORCRAFT_BUILD_SHA` set to the commit it builds.
-        let running = option_env!("VECTORCRAFT_BUILD_SHA").filter(|s| !s.is_empty()).map(str::to_string).unwrap_or_else(|| state.installed.commit.clone());
+        let running =
+            option_env!("VECTORCRAFT_BUILD_SHA").filter(|s| !s.is_empty()).map(str::to_string).unwrap_or_else(|| state.installed.commit.clone());
         let lock = std::fs::File::create(home.join("running.lock")).ok().filter(|f| f.try_lock().is_ok());
         let now = Instant::now();
         Some(Box::new(Self {
@@ -198,14 +199,20 @@ impl Hr {
                 self.notice = Some(Notice {
                     kind: NoticeKind::Crashed,
                     title: "The new version crashed on launch".into(),
-                    message: format!("The app went back to {} automatically. Change {} is flagged and the AI has been told.", short(&back_to), short(&commit)),
+                    message: format!(
+                        "The app went back to {} automatically. Change {} is flagged and the AI has been told.",
+                        short(&back_to),
+                        short(&commit)
+                    ),
                     log: None,
                     show_log: false,
                 });
                 let log = app_log_tail();
                 engine::report(
                     format!("Crashed on launch: {}", short(&commit)),
-                    format!("Commit {commit} crashed on launch (no health marker) and was rolled back to {back_to}.\n\nApp log (end):\n\n```\n{log}\n```\n"),
+                    format!(
+                        "Commit {commit} crashed on launch (no health marker) and was rolled back to {back_to}.\n\nApp log (end):\n\n```\n{log}\n```\n"
+                    ),
                 );
             }
         }
@@ -502,7 +509,10 @@ impl Hr {
                 self.toast(ToastKind::Info, "A change is waiting", "It installs when the app closes.");
             }
         }
-        if self.toast.as_ref().is_some_and(|t| matches!(t.kind, ToastKind::Info | ToastKind::NewChange) && now.duration_since(t.since) > Duration::from_secs(8))
+        if self
+            .toast
+            .as_ref()
+            .is_some_and(|t| matches!(t.kind, ToastKind::Info | ToastKind::NewChange) && now.duration_since(t.since) > Duration::from_secs(8))
         {
             self.toast = None;
         }
@@ -521,7 +531,9 @@ impl Hr {
 
 /// The app's log, for crash reports.
 fn app_log_tail() -> String {
-    let dir = std::env::var_os("VECTORCRAFT_CONFIG_DIR").map(PathBuf::from).or_else(|| std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("VectorCraft")));
+    let dir = std::env::var_os("VECTORCRAFT_CONFIG_DIR")
+        .map(PathBuf::from)
+        .or_else(|| std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("VectorCraft")));
     let Some(dir) = dir else { return String::new() };
     let text = std::fs::read_to_string(dir.join("logs").join("vectorcraft.1.log"))
         .or_else(|_| std::fs::read_to_string(dir.join("logs").join("vectorcraft.log")))
@@ -565,84 +577,9 @@ pub(crate) fn tick(app: &mut VectorcraftApp, ctx: &egui::Context) {
 
 // ------------------------------------------------------------------------------------- the look
 
-/// The colours and radii the button and popover use, read from the app's egui visuals so they
-/// follow VectorCraft's theme (light or dark) instead of hard-coding a palette.
-struct Tokens {
-    card: Color32,
-    card_border: Color32,
-    chrome: Color32,
-    field: Color32,
-    field_border: Color32,
-    hover: Color32,
-    text: Color32,
-    text_dim: Color32,
-    icon: Color32,
-    accent: Color32,
-    accent_soft: Color32,
-    primary_bg: Color32,
-    primary_text: Color32,
-    danger: Color32,
-    warning: Color32,
-    shadow: Color32,
-    radius: f32,
-    radius_sm: f32,
-    radius_lg: f32,
-}
-
-impl Tokens {
-    fn get(ctx: &egui::Context) -> Self {
-        let v = ctx.global_style().visuals.clone();
-        let accent = v.selection.bg_fill;
-        let primary_text = if accent.r() as u32 + accent.g() as u32 + accent.b() as u32 > 3 * 160 { Color32::BLACK } else { Color32::WHITE };
-        Self {
-            card: v.window_fill,
-            card_border: v.window_stroke.color,
-            chrome: v.panel_fill,
-            field: v.widgets.inactive.weak_bg_fill,
-            field_border: v.widgets.inactive.bg_stroke.color,
-            hover: v.widgets.hovered.weak_bg_fill,
-            text: v.text_color(),
-            text_dim: v.weak_text_color(),
-            icon: v.widgets.inactive.fg_stroke.color,
-            accent,
-            accent_soft: accent.gamma_multiply(0.25),
-            primary_bg: accent,
-            primary_text,
-            danger: v.error_fg_color,
-            warning: v.warn_fg_color,
-            shadow: v.window_shadow.color,
-            radius: 6.0,
-            radius_sm: 4.0,
-            radius_lg: 10.0,
-        }
-    }
-}
-
-fn medium(size: f32) -> egui::FontId {
-    egui::FontId::proportional(size)
-}
-
-fn semibold(size: f32) -> egui::FontId {
-    // egui has no weight on a FontId; the popover's titles are a touch larger instead.
-    egui::FontId::proportional(size + 0.5)
-}
-
-fn mono(size: f32) -> egui::FontId {
-    egui::FontId::monospace(size)
-}
-
-/// A clockwise "refresh" arrow (an open circle with a head), radius `r` around `c`.
-fn paint_rotate(p: &egui::Painter, c: egui::Pos2, r: f32, color: Color32) {
-    use std::f32::consts::{FRAC_PI_2, TAU};
-    let stroke = Stroke::new(1.6, color);
-    let (from, to) = (-FRAC_PI_2 + 0.5, -FRAC_PI_2 + TAU - 0.25);
-    let n = 28;
-    let pts: Vec<egui::Pos2> = (0..=n).map(|i| from + (to - from) * i as f32 / n as f32).map(|a| c + vec2(a.cos(), a.sin()) * r).collect();
-    p.add(egui::Shape::line(pts, stroke));
-    let end = c + vec2(to.cos(), to.sin()) * r;
-    p.line_segment([end, end + vec2(0.0, -3.2)], stroke);
-    p.line_segment([end, end + vec2(-3.2, 0.4)], stroke);
-}
+// fork: Photo's colours and type (UPSTREAM.md › Photo's theme and brightness slider), so the
+// button and popover look exactly like Photo's.
+use crate::hr_look::{Tokens, medium, mono, semibold};
 
 fn paint_check(p: &egui::Painter, c: egui::Pos2, r: f32, color: Color32) {
     let stroke = Stroke::new(1.8, color);
@@ -656,11 +593,13 @@ fn paint_chevron(p: &egui::Painter, c: egui::Pos2, r: f32, up: bool, color: Colo
 
 // ------------------------------------------------------------------------------------- the button
 
-/// The round button at the end of the title bar (VectorCraft has no theme toggle there).
+/// The round button in the title bar, next to the window controls.
 pub(crate) fn button(app: &mut VectorcraftApp, ui: &mut egui::Ui) {
     let Some(h) = hr(app) else { return };
     let t = Tokens::get(ui.ctx());
-    let side = 28.0;
+    // fork: Photo's button: the options bar's 26 pt control height, with the progress ring on the
+    // button's own edge (UPSTREAM.md › Title bar like Photo).
+    let side = 26.0;
     let (rect, resp) = ui.allocate_exact_size(Vec2::splat(side), Sense::click());
     let busy = h.job.is_some();
     let name = if busy {
@@ -675,23 +614,33 @@ pub(crate) fn button(app: &mut VectorcraftApp, ui: &mut egui::Ui) {
     let p = ui.painter();
     let c = rect.center();
     let r = side / 2.0 - 0.5;
-    let fill = if resp.hovered() { t.hover } else { t.field };
-    p.circle(c, r, fill, Stroke::new(1.0, if h.open { t.accent } else { t.field_border }));
-    paint_rotate(p, c, 5.5, t.icon);
+    let fill = if h.open {
+        t.pressed
+    } else if resp.hovered() {
+        t.hover
+    } else {
+        t.field
+    };
+    let edge = if h.open || resp.has_focus() { t.accent_border } else { t.field_border };
+    p.circle(c, r, fill, Stroke::new(1.0, edge));
+    crate::hr_look::paint_icon(ui, rect, "rotate-cw", 14.0, if busy || h.open { t.accent } else { t.icon });
     if let Some(job) = &h.job {
+        // The ring runs on the button's edge, inside its 26 pt.
         let frac = (job.progress.percent / 100.0).clamp(0.02, 1.0);
+        let ring = r - 0.75;
+        p.circle_stroke(c, ring, Stroke::new(1.5, t.accent_soft));
         let n = 48;
         let pts: Vec<egui::Pos2> = (0..=n)
             .map(|i| {
                 let a = -std::f32::consts::FRAC_PI_2 + std::f32::consts::TAU * frac * i as f32 / n as f32;
-                c + vec2(a.cos(), a.sin()) * (r + 2.5)
+                c + vec2(a.cos(), a.sin()) * ring
             })
             .collect();
         p.add(egui::Shape::line(pts, Stroke::new(2.0, t.accent)));
     } else if h.dot {
-        let d = c + vec2(r * 0.72, -r * 0.72);
-        p.circle_filled(d, 5.5, t.chrome);
-        p.circle_filled(d, 4.0, t.accent);
+        let d = c + vec2(r * 0.68, -r * 0.68);
+        p.circle_filled(d, 4.5, t.chrome);
+        p.circle_filled(d, 3.25, t.accent);
     }
     if resp.clicked() {
         h.open = !h.open;
@@ -730,7 +679,10 @@ fn ghost(ui: &mut egui::Ui, t: &Tokens, label: &str, width: f32) -> bool {
 }
 
 fn small(ui: &mut egui::Ui, t: &Tokens, label: &str) -> bool {
-    let b = egui::Button::new(RichText::new(label).color(t.text).size(12.0)).fill(t.field).stroke(Stroke::new(1.0, t.field_border)).corner_radius(t.radius_sm);
+    let b = egui::Button::new(RichText::new(label).color(t.text).size(12.0))
+        .fill(t.field)
+        .stroke(Stroke::new(1.0, t.field_border))
+        .corner_radius(t.radius_sm);
     ui.add(b).clicked()
 }
 
@@ -831,7 +783,9 @@ fn popover(h: &mut Hr, ctx: &egui::Context, t: &Tokens, unsaved: bool) {
                                 Some(at) if at.elapsed() < Duration::from_secs(45) && at.elapsed() >= Duration::from_secs(5) => {
                                     format!("Checked {} s ago", at.elapsed().as_secs())
                                 }
-                                Some(at) if at.elapsed() >= Duration::from_secs(45) => format!("Checked {} min ago", (at.elapsed().as_secs() / 60).max(1)),
+                                Some(at) if at.elapsed() >= Duration::from_secs(45) => {
+                                    format!("Checked {} min ago", (at.elapsed().as_secs() / 60).max(1))
+                                }
                                 _ => "Checked just now".to_string(),
                             }
                         };
@@ -954,7 +908,9 @@ fn popover(h: &mut Hr, ctx: &egui::Context, t: &Tokens, unsaved: bool) {
                             ui.label(RichText::new("You're up to date").color(t.text).font(semibold(13.0)));
                             if let Some(ch) = h.pending[idx(h.state.selected)].as_ref().and_then(|p| p.head_change.clone()) {
                                 ui.label(RichText::new(&ch.message).color(t.text_dim).size(13.0));
-                                ui.label(RichText::new(format!("{} · {}", short(&ch.commit), engine::ago(ch.time, now))).color(t.text_dim).size(12.0));
+                                ui.label(
+                                    RichText::new(format!("{} · {}", short(&ch.commit), engine::ago(ch.time, now))).color(t.text_dim).size(12.0),
+                                );
                             } else {
                                 ui.label(RichText::new(short(&h.running)).color(t.text_dim).size(12.0));
                             }
@@ -1059,45 +1015,48 @@ fn toast_ui(h: &mut Hr, ctx: &egui::Context, t: &Tokens, unsaved: bool) {
     let mut view = false;
     let mut update = false;
     let mut stop = false;
-    egui::Area::new(egui::Id::unique("hr-update-toast")).order(egui::Order::Foreground).anchor(Align2::RIGHT_BOTTOM, vec2(-16.0, -42.0)).show(ctx, |ui| {
-        egui::Frame::NONE
-            .fill(t.card)
-            .stroke(Stroke::new(1.0, t.card_border))
-            .corner_radius(t.radius_lg)
-            .shadow(egui::Shadow { offset: [0, 12], blur: 32, spread: 0, color: t.shadow })
-            .inner_margin(egui::Margin::symmetric(14, 12))
-            .show(ui, |ui| {
-                ui.set_width(292.0);
-                ui.label(RichText::new(&toast.title).color(t.text).font(semibold(13.0)));
-                if !toast.text.is_empty() {
-                    ui.label(RichText::new(&toast.text).color(t.text_dim).size(13.0));
-                }
-                ui.horizontal(|ui| match kind {
-                    ToastKind::NewChange => {
-                        if small(ui, t, "View") {
-                            view = true;
-                        }
-                        if small(ui, t, "Not now") {
-                            close = true;
-                        }
+    egui::Area::new(egui::Id::unique("hr-update-toast")).order(egui::Order::Foreground).anchor(Align2::RIGHT_BOTTOM, vec2(-16.0, -42.0)).show(
+        ctx,
+        |ui| {
+            egui::Frame::NONE
+                .fill(t.card)
+                .stroke(Stroke::new(1.0, t.card_border))
+                .corner_radius(t.radius_lg)
+                .shadow(egui::Shadow { offset: [0, 12], blur: 32, spread: 0, color: t.shadow })
+                .inner_margin(egui::Margin::symmetric(14, 12))
+                .show(ui, |ui| {
+                    ui.set_width(292.0);
+                    ui.label(RichText::new(&toast.title).color(t.text).font(semibold(13.0)));
+                    if !toast.text.is_empty() {
+                        ui.label(RichText::new(&toast.text).color(t.text_dim).size(13.0));
                     }
-                    ToastKind::AutoCountdown => {
-                        if small(ui, t, "Stop") {
-                            stop = true;
+                    ui.horizontal(|ui| match kind {
+                        ToastKind::NewChange => {
+                            if small(ui, t, "View") {
+                                view = true;
+                            }
+                            if small(ui, t, "Not now") {
+                                close = true;
+                            }
                         }
-                    }
-                    ToastKind::Waiting => {
-                        if small(ui, t, "Save and update") {
-                            update = true;
+                        ToastKind::AutoCountdown => {
+                            if small(ui, t, "Stop") {
+                                stop = true;
+                            }
                         }
-                        if small(ui, t, "Not now") {
-                            close = true;
+                        ToastKind::Waiting => {
+                            if small(ui, t, "Save and update") {
+                                update = true;
+                            }
+                            if small(ui, t, "Not now") {
+                                close = true;
+                            }
                         }
-                    }
-                    ToastKind::Info => {}
+                        ToastKind::Info => {}
+                    });
                 });
-            });
-    });
+        },
+    );
     if view {
         h.toast = None;
         h.open = true;
@@ -1156,7 +1115,9 @@ fn overlay(h: &Hr, ctx: &egui::Context, t: &Tokens) {
         let (rect, _) = ui.allocate_exact_size(screen.size(), Sense::click());
         ui.painter().rect_filled(rect, 0.0, t.chrome.gamma_multiply(0.96));
         let mut child = ui.new_child(
-            egui::UiBuilder::new().max_rect(Rect::from_center_size(rect.center(), vec2(320.0, 120.0))).layout(egui::Layout::top_down(egui::Align::Center)),
+            egui::UiBuilder::new()
+                .max_rect(Rect::from_center_size(rect.center(), vec2(320.0, 120.0)))
+                .layout(egui::Layout::top_down(egui::Align::Center)),
         );
         if o.bad {
             let (r, _) = child.allocate_exact_size(Vec2::splat(32.0), Sense::hover());

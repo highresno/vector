@@ -76,11 +76,13 @@ the same commit. Format:
   updates build only what changed on Magnus's PC and restart; a build that crashes on launch is
   rolled back; each channel has its own settings folder; a folded "Update history" in the popover
   lists every installed update with its commit messages. Same system as in his Photo app.
+  Since 2026-12-05 the button and popover are drawn exactly like Photo's: 26 pt button with the
+  Hugeicons refresh glyph, the progress ring on its own edge, Photo's colours and type.
 - Why: Magnus iterates fast with AI and wants to see changes within seconds, never wait for
   GitHub builds, and never be "updated" back to the original. **Upstream's own updater must stay
   switched off**: it would offer storytold's releases and replace his version.
 - Files: `crates/ui-egui/src/hr_update/` (`engine.rs` without UI, `mod.rs` the button, popover,
-  toasts; its colours come from egui's visuals), `apps/vectorcraft-hr/`, `[profile.hr]` in
+  toasts; its colours and type are Photo's, from `hr_look`), `apps/vectorcraft-hr/`, `[profile.hr]` in
   `Cargo.toml`, `scripts/fork/setup.ps1`, and the `// fork:` lines in `crates/ui-egui/src/lib.rs`
   (module, `hr_rt`), `app.rs` (`hr_rt`, `hr_update::tick` beside `updates_ui::tick`), `chrome.rs`
   (`hr_update::button` at the end of `trailing`), `dialogs/host.rs` (`hr_update::show` in `pump`),
