@@ -344,6 +344,17 @@ the same commit. Format:
   `footer`) and `panels/layers/model.rs` (`node_info`).
 - On sync: keep the two lines; if upstream changes the footer's actions, keep the folder one.
 
+### F fits the current artboard (since 2026-12-05)
+- What: F runs a new command, View "Fit Current Artboard" (`view.fitCurrentArtboard`): it makes
+  the artboard under the pointer the active one (the active one stays when the pointer is off the
+  canvas or between artboards) and fits it in the window. Screen Mode has no default key now (the
+  toolbar button and View › Screen Mode still cycle it; Shift+F is still Presentation Mode).
+- Why: Magnus wants F to frame the artboard he works in, as F fits the canvas in Photo.
+- Files: `crates/ui-egui/src/menus/ui_commands.rs` (new entry, Screen Mode's key cleared),
+  `menus/run.rs` (the command), `menus/state.rs` (enabled with a document),
+  `toolbar/hr_rail.rs` (tooltip).
+- On sync: if upstream gives F or `view.fitCurrentArtboard` another meaning, keep ours on F.
+
 ## Log
 
 Newest first.

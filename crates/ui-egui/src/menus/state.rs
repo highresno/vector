@@ -337,6 +337,7 @@ fn ui_enabled(app: &VectorcraftApp, id: &str) -> bool {
         | "view.zoomIn"
         | "view.zoomOut"
         | "view.fitArtboard"
+        | "view.fitCurrentArtboard" // fork
         | "view.fitAll"
         | "view.actualSize"
         | "view.outline"

@@ -302,7 +302,7 @@ fn flyout(app: &mut VectorcraftApp, ui: &Ui, t: &Tokens, anchor: Rect, slot: &[&
     }
 }
 
-/// Draw Mode (cycles; Shift+D) and Screen Mode (F): Photo's two buttons under the colours.
+/// Draw Mode (cycles; Shift+D) and Screen Mode (F fits the artboard in this fork): Photo's two buttons under the colours.
 fn footer_buttons(app: &mut VectorcraftApp, ui: &mut Ui, t: &Tokens, left: f32, cols: usize, b: f32, width: f32) {
     let mode = match app.session.draw_mode {
         vectorcraft_engine::DrawMode::Behind => ("dc-draw-behind", tl!("Draw Behind")),
@@ -311,7 +311,7 @@ fn footer_buttons(app: &mut VectorcraftApp, ui: &mut Ui, t: &Tokens, left: f32, 
     };
     let draw_tip = format!("{} (Shift+D)", mode.1);
     let buttons: [(&'static str, String, &str); 2] =
-        [(mode.0, draw_tip, "view.drawMode"), ("dc-screen-mode", tl!("Change Screen Mode (F)").to_string(), "view.screenMode")];
+        [(mode.0, draw_tip, "view.drawMode"), ("dc-screen-mode", tl!("Change Screen Mode").to_string(), "view.screenMode")];
     let rows = if cols == 2 { 1 } else { 2 };
     let (area, _) = ui.allocate_exact_size(vec2(width, rows as f32 * b + (rows as f32 - 1.0) * GAP), Sense::hover());
     let mut run = None;

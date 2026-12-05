@@ -514,6 +514,15 @@ fn run_ui_part5(app: &mut VectorcraftApp, id: &str, p: &Value) -> Option<Result<
             app.request_view(ViewRequest::Command(command), None);
             Ok(Value::Null)
         }
+        // fork: F (Fit Current Artboard) fits the artboard under the pointer.
+        "view.fitCurrentArtboard" => {
+            let under = app.hover_doc.and_then(|at| app.session.active().and_then(|d| d.doc.artboards.iter().rposition(|a| a.rect.contains(at))));
+            if let Some(i) = under {
+                crate::panels::artboards::select(app, i);
+            }
+            app.request_view(ViewRequest::Command(ViewCommands::FitArtboard), None);
+            Ok(Value::Null)
+        }
         "view.goToArtboard" => go_to_artboard(app, p),
         "view.statusBarShow" => crate::chrome::set_status_bar_show(app, p),
         // The navigator's four buttons as commands of their own, so Edit › Keyboard Shortcuts lists

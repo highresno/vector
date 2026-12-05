@@ -480,6 +480,13 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
     ("view.zoomIn", "Zoom In", "Cmd+=", "{}"),
     ("view.zoomOut", "Zoom Out", "Cmd+-", "{}"),
     ("view.fitArtboard", "Fit Artboard in Window", "Cmd+0", "{}"),
+    // fork: F fits the artboard under the pointer, like Photo's F fits the canvas (Screen Mode lost F).
+    (
+        "view.fitCurrentArtboard",
+        "Fit Current Artboard",
+        "F",
+        "{} make the artboard under the pointer the active one (the active one when the pointer is off the canvas or between artboards) and fit it in the window",
+    ),
     ("view.fitAll", "Fit All in Window", "Cmd+Alt+0", "{}"),
     (
         "view.actualSize",
@@ -536,7 +543,7 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
     ("view.snapToGrid", "Snap to Grid", "Cmd+Shift+'", "{}"),
     ("view.snapToPoint", "Snap to Point", "Cmd+Alt+'", "{}"),
     ("view.presentation", "Presentation Mode", "Shift+F", "{}"),
-    ("view.screenMode", "Screen Mode", "F", "{mode?: 0..2} (no param cycles)"),
+    ("view.screenMode", "Screen Mode", "", "{mode?: 0..2} (no param cycles)"),
     (
         "view.rotate",
         "Rotate View",
