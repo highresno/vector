@@ -331,6 +331,19 @@ the same commit. Format:
 - On sync: if upstream adds cursors, decide in `plain` whether they get the box. If upstream
   starts using `CursorIcon::Cell`, pick another marker.
 
+### Folders in Layers (since 2026-12-05)
+- What: sublayers are folders, as in Photo: they show a folder icon instead of a thumbnail, and
+  the footer's former "Create New Sublayer" (+) is "Create New Folder" with a folder-plus icon.
+  A click puts the highlighted rows, or the selected art, into a new folder (`layer.collectInNew`);
+  with nothing highlighted or selected it makes an empty folder in the current layer
+  (`layer.newSublayer`). Alt and Ctrl/Cmd+Alt keep upstream's options. Rows drag in and out of
+  folders as before; the arrow opens and closes them.
+- Why: Magnus wants to make folders in Layers like in Photo; upstream's sublayer button and
+  thumbnails didn't read as folders.
+- Files: `// fork:` lines in `crates/ui-egui/src/panels/layers/controls.rs` (`footer_pick`,
+  `footer`) and `panels/layers/model.rs` (`node_info`).
+- On sync: keep the two lines; if upstream changes the footer's actions, keep the folder one.
+
 ## Log
 
 Newest first.

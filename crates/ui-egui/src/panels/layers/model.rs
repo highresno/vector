@@ -416,6 +416,11 @@ impl LayerRows {
             LabelUnderline::None
         };
         info.thumbnail = self.opts.thumb(n);
+        // fork: a sublayer is a folder, as in Photo (UPSTREAM.md › Folders in Layers).
+        if n.is_layer() && !self.doc.layers.iter().any(|l| l.id == n.id) {
+            info.icon = Some(IconId::new("folder"));
+            info.thumbnail = false;
+        }
         // An effect, shown or hidden, on the object itself or on one of its fills or strokes.
         info.has_effects = !n.appearance.effects.is_empty() || n.appearance.items.iter().any(|i| !i.effects().is_empty());
         let linked = match &n.kind {
